@@ -597,7 +597,7 @@ const LEVELS = [
  {n:20, name:'Conservation of Momentum and Collisions', desc:'Archer, dart, football player, train cars, packages, proton and carbon'},
  {n:21, name:'Class Problems: Momentum', desc:'Rubber ball bounce, is momentum conserved?, sticking cars, explosion, bullet in a block, 2-D clay, door, snow'},
  {n:22, name:'Review Questions: Momentum', desc:'Car hits truck (2-D), elastic M on 3M, head-on balls, 45° balls, spring blocks, momentum as a vector, rocket, tennis'},
- {n:24, name:'More 2-D Collisions and Bounces', desc:'Cars at angles (symbolic), clay balls, maximum floor force, the rescue rocket'},
+ {n:24, name:'More 2-D Collisions and Bounces', desc:'Cars at angles, clay balls, floor force, rescue rocket, explosions, gliders, momentum vectors, elastic head-on, toy bus'},
  {n:23, name:'Lab Week 9: Impulse and Momentum', desc:'Read the velocity graphs, check J = Δp on the incline, and test conservation of momentum in three collisions'}
 ];
 
@@ -1979,6 +1979,110 @@ const MS = [
   bl('law','Stage 1, the collision (horizontal momentum conserved).',['m_r v = (m_r + m_p) V','v = ({} + {}) × V / {}'],[nb(1.1),nb(6),nb(1.1)]),
   {type:'num', ph:'solve', prompt:'Minimum rocket speed just before impact:', sym:'v', unit:'m/s', ans:7.1*30/Math.sqrt(400/9.8)/1.1, slips:[{v:30/Math.sqrt(400/9.8),msg:'That is the speed of rocket + package AFTER the hit. The light rocket must be much faster.'},{v:6*30/Math.sqrt(400/9.8)/1.1,msg:'After sticking, the moving mass is 1.1 + 6.0 = 7.1 kg.'}]},
   pr('check','Why does the fall time not depend on the rocket?',[o('The hit is horizontal, so the package starts falling with zero vertical speed',1),o('The rocket is too light to matter')],[o('vertical motion is independent of horizontal motion',1),o('heavier objects fall at the same time anyway')])
+ ]})},
+{id:'24f', lv:24, title:'Explosion on a Rough Floor: How Far?', make:()=>({
+ text:`An object [[at rest|total momentum = 0 before|hidden]] on a flat, horizontal surface [[explodes into two fragments|momentum conserved during the blast|hidden]], [[one seven times as massive as the other|masses m and 7m]]. The heavier fragment [[slides 6.30 m|d_heavy = 6.30 m]] before stopping. [[Both have the same μ_k|friction gives the same deceleration μ_k g to both|hidden]]. How far does the lighter fragment slide?`,
+ fig: svg(260,110, `<line x1="10" y1="80" x2="250" y2="80" stroke="#555"/>` + `<rect x="70" y="52" width="40" height="28" fill="#a9c9c9" stroke="#555"/>` + tx(78,70,'7m','font-size="12"') + `<rect x="150" y="66" width="16" height="14" fill="#f3e36a" stroke="#555"/>` + tx(152,60,'m','font-size="12"') + ar(68,60,30,60,'G',4) + tx(28,50,'V','font-size="13" font-style="italic"') + ar(168,72,226,72,'G',4) + tx(214,62,'v','font-size="13" font-style="italic"')),
+ steps:[
+  {type:'clue', ph:'info', prompt:'Collect the clues.'},
+  {type:'mcq', ph:'unknown', prompt:'Plan: two stages. Which order?', opts:[o('Blast: momentum gives v_light / v_heavy → sliding: friction work gives d ∝ v²',1,'The blast fixes the speeds; friction turns speed into distance.'),o('Distance is proportional to mass',0,'Mass cancels in the friction deceleration μ_k g.'),o('Energy conservation through the explosion',0,'The explosion ADDS energy (chemical). Use momentum for the blast.')]},
+  bl('law','Stage 1, the blast (starts at rest).',['0 = 7m V − m v','v = {} V'],[nb(7)]),
+  bl('law','Stage 2, sliding: v² = 2 a d with a = μ_k g (same for both).',['d = v² / (2 μ_k g), so d is proportional to {}'],[sl('v²',['v','m','1/m'])]),
+  bl('solve','Ratio of distances.',['d_light / d_heavy = (v / V)² = {}'],[nb(49)]),
+  {type:'num', ph:'solve', prompt:'Distance the lighter fragment slides:', sym:'d_light', unit:'m', ans:49*6.3, slips:[{v:7*6.3,msg:'d depends on v², so the factor is 7² = 49.'},{v:6.3/49,msg:'The LIGHTER piece is faster, so it slides farther.'}]},
+  pr('check','About 309 m vs 6.3 m. Reasonable?',[o('Yes',1),o('No')],[o('7 times the speed means 49 times the stopping distance',1),o('both should slide the same distance')])
+ ]})},
+{id:'24g', lv:24, title:'Three Gliders Pushed Apart by Springs', make:()=>({
+ text:`Air-track gliders of [[300 g, 400 g, and 200 g|m₁ = 0.300, m₂ = 0.400 (middle), m₃ = 0.200 kg]] are lined up with springs compressed between them and [[released at once from rest|total momentum = 0|hidden]]. The position graphs give [[slope of the 300 g line: −0.41|v₃₀₀ = −0.41 m/s (left)]] and [[slope of the 200 g line: +0.53|v₂₀₀ = +0.53 m/s (right)]]. Find the direction and speed of the 400 g glider.`,
+ fig: svg(260,190, `<line x1="30" y1="170" x2="250" y2="170" stroke="#555"/><line x1="30" y1="170" x2="30" y2="10" stroke="#555"/>` + tx(4,14,'x (m)','font-size="11"') + tx(220,186,'t (s)','font-size="11"') + `<polyline points="30,80 80,80 230,25" fill="none" stroke="#2a7ab0" stroke-width="2"/>` + `<polyline points="30,100 80,100 230,140" fill="none" stroke="#2a7ab0" stroke-width="2"/>` + tx(120,48,'200 g: slope 0.53','font-size="11"') + tx(110,142,'300 g: slope −0.41','font-size="11"')),
+ steps:[
+  {type:'clue', ph:'info', prompt:'Collect the clues. On an x-t graph, what does the slope tell you?', explain:'The slope of a position–time graph is the velocity.'},
+  {type:'mcq', ph:'law', prompt:'What is conserved, and what is its value?', opts:[o('Total momentum, and it equals 0 (all start at rest)',1,'The springs are internal forces.'),o('Kinetic energy, and it equals 0',0,'The springs give the gliders kinetic energy.'),o('Total velocity',0,'Momentum, not velocity, is conserved.')]},
+  bl('solve','Momentum of the known gliders (kg·m/s, + = right).',['300 g: 0.300 × (−0.41) = {}','200 g: 0.200 × 0.53 = {}'],[nb(-0.123),nb(0.106)]),
+  bl('solve','The total must be zero.',['−0.123 + 0.106 + 0.400 v = 0','0.400 v = {}'],[nb(0.017)]),
+  pr('solve','Part A: direction of the 400 g glider.',[o('right',1),o('left')],[o('v comes out positive: the 300 g glider has more leftward momentum than the 200 g glider has rightward',1),o('the middle glider must go the same way as the heavier glider')]),
+  {type:'num', ph:'solve', prompt:'Part B: speed of the 400 g glider.', sym:'v', unit:'m/s', ans:0.017/0.4, slips:[{v:0.229/0.4,msg:'Keep the signs: the 300 g glider moves LEFT (−).'}]},
+  pr('check','The middle glider moves very slowly. Why?',[o('The two outer momenta nearly cancel',1),o('It is the heaviest')],[o('−0.123 and +0.106 are almost equal',1),o('heavy objects never move')])
+ ]})},
+{id:'24h', lv:24, title:'Momentum Vectors: Final Momentum of Particle 1', make:()=>({
+ text:`Two particles collide and bounce apart. The graph shows [[(p_i)₁ = (−4, 1) kg·m/s|read from the grid]], [[(p_i)₂ = (2, 3) kg·m/s|read from the grid]], and [[(p_f)₂ = (1, −2) kg·m/s|read from the grid]]. Find the final momentum of particle 1, (p_f)₁, as x- and y-components.`,
+ fig: svg(240,220, (()=>{let g='';for(let i=0;i<=8;i++){g+=`<line x1="${20+i*25}" y1="10" x2="${20+i*25}" y2="210" stroke="#ddd"/><line x1="20" y1="${10+i*25}" x2="220" y2="${10+i*25}" stroke="#ddd"/>`;}return g;})() + `<line x1="20" y1="110" x2="220" y2="110" stroke="#555"/><line x1="120" y1="10" x2="120" y2="210" stroke="#555"/>` + ar(120,110,20,85,'G',3) + tx(22,78,'(p_i)₁','font-size="11"') + ar(120,110,170,35,'G',3) + tx(174,34,'(p_i)₂','font-size="11"') + ar(120,110,145,160,'O',3) + tx(150,170,'(p_f)₂','font-size="11"') + tx(224,114,'px','font-size="10"') + tx(124,18,'py','font-size="10"') + tx(196,124,'4','font-size="10"') + tx(22,124,'−4','font-size="10"')),
+ steps:[
+  {type:'clue', ph:'info', prompt:'Read each arrow tip from the grid (one square = 1 kg·m/s).'},
+  {type:'mcq', ph:'law', prompt:'Which rule gives (p_f)₁?', opts:[o('Total momentum before = total after, separately for x and y',1,'No outside forces in the collision.'),o('(p_f)₁ = −(p_f)₂',0,'That is true only if the total momentum is zero.'),o('(p_f)₁ = (p_i)₁',0,'Particle 1 is pushed by particle 2.')]},
+  bl('solve','Total initial momentum.',['P_x = −4 + 2 = {}','P_y = 1 + 3 = {}'],[nb(-2),nb(4)]),
+  bl('solve','Subtract what particle 2 leaves with.',['(p_fx)₁ = −2 − 1 = {}','(p_fy)₁ = 4 − (−2) = {}'],[nb(-3),nb(6)]),
+  {type:'mcq', ph:'solve', prompt:'Answer to type in Mastering:', opts:[o('−3, 6',1,'(p_f)₁ = (−3, 6) kg·m/s'),o('−3, 2',0,'Subtracting −2 adds 2: 4 + 2 = 6.'),o('−1, 2',0,'Subtract particle 2\'s FINAL momentum from the TOTAL, not add it.'),o('3, −6',0,'Check the signs: P − (p_f)₂.')]},
+  pr('check','Check: add (p_f)₁ and (p_f)₂. You should get…',[o('(−2, 4), the same as before',1),o('(0, 0)')],[o('momentum is conserved',1),o('momenta always cancel after a collision')])
+ ]})},
+{id:'24i', lv:24, title:'Weather Rocket Explodes', make:()=>({
+ text:`A [[1500 kg|M = 1500 kg]] weather rocket [[accelerates upward at 10 m/s²|a = 10 m/s² from rest]]. It explodes [[2.0 s after liftoff|t = 2.0 s]] into two fragments, [[one twice as massive as the other|1000 kg and 500 kg]]. The lighter fragment [[traveled straight up|v_L upward]] and reached a [[maximum height of 530 m|at the top, v = 0]] above the ground. What was the velocity of the heavier fragment just after the explosion?`,
+ fig: svg(220,220, `<line x1="10" y1="210" x2="210" y2="210" stroke="#555"/>` + `<rect x="100" y="150" width="20" height="40" fill="#ddd" stroke="#555"/>` + ar(110,145,110,95,'G',4) + tx(116,120,'20 m/s','font-size="11"') + tx(126,175,'h = 20 m','font-size="11"') + `<line x1="20" y1="20" x2="200" y2="20" stroke="#999" stroke-dasharray="4 3"/>` + tx(130,16,'530 m (top of light piece)','font-size="10"') + `<rect x="104" y="60" width="12" height="16" fill="#f3e36a" stroke="#555"/>` + ar(110,58,110,30,'O',3) + tx(62,58,'500 kg','font-size="11"')),
+ steps:[
+  {type:'clue', ph:'info', prompt:'Collect the clues. There are THREE stages.'},
+  {type:'mcq', ph:'unknown', prompt:'Plan:', opts:[o('Kinematics up to 2 s (speed and height) → light piece rises to 530 m, giving its speed → momentum in the blast → heavy piece',1,'Each stage gives the next one its starting numbers.'),o('Use 530 m with the full rocket mass',0,'Only the light piece rises to 530 m.'),o('Energy conservation across the explosion',0,'The explosion adds energy.')]},
+  bl('solve','Stage 1: the rocket at t = 2.0 s (starts from rest).',['v = a t = {} m/s','h = ½ a t² = {} m'],[nb(20),nb(20)]),
+  bl('solve','Stage 2: the light piece rises from 20 m to 530 m in free fall.',['It climbs {} m','v_L = √(2 × 9.8 × 510) = {} m/s'],[nb(510),nb(99.98)]),
+  bl('law','Stage 3: momentum just before = just after (+ = up).',['1500 × 20 = 500 × 99.98 + 1000 v_H','v_H = (30000 − 49990) / 1000 = {} m/s'],[nb(-19.99)]),
+  {type:'num', ph:'solve', prompt:'Size (speed) of the heavier fragment\'s velocity:', sym:'|v_H|', unit:'m/s', ans:Math.abs((30000-500*Math.sqrt(2*9.8*510))/1000), slips:[{v:(30000+500*Math.sqrt(2*9.8*1060))/1000,msg:'The light piece starts at 20 m, not the ground: it climbs 510 m.'}]},
+  {type:'mcq', ph:'solve', prompt:'Answer to type in Mastering (+ = up):', opts:[o('−20 m/s',1,'The heavy piece moves DOWNWARD at about 20 m/s.'),o('+20 m/s',0,'v_H came out negative: it moves down.'),o('−10 m/s',0,'Check the momentum equation again.')]},
+  pr('check','The heavy piece moves down although the rocket moved up. Possible?',[o('Yes',1),o('No')],[o('the light piece took more upward momentum (50 000) than the whole rocket had (30 000)',1),o('heavy pieces always fall')])
+ ]})},
+{id:'24j', lv:24, title:'Three Balls of Clay Collide', make:()=>({
+ text:`Three balls of clay hit [[at the same time|one collision]] and [[stick together|total mass 90 g|hidden]]: a [[40 g ball at 4.0 m/s, 45° below the +x axis|moving right and down]], a [[30 g ball at 3.0 m/s to the left|−x]], and a [[20 g ball at 2.0 m/s upward|+y]]. Find the speed and direction of the blob.`,
+ fig: svg(240,200, `<circle cx="50" cy="40" r="10" fill="#ddd" stroke="#555"/>` + tx(30,22,'40 g','font-size="12"') + ar(58,48,100,90,'G',3) + tx(30,90,'4.0 m/s','font-size="11"') + `<line x1="60" y1="40" x2="100" y2="40" stroke="#999" stroke-dasharray="3 3"/>` + tx(84,58,'45°','font-size="11"') + `<circle cx="190" cy="120" r="10" fill="#ddd" stroke="#555"/>` + tx(196,145,'30 g','font-size="12"') + ar(178,120,140,120,'G',3) + tx(140,110,'3.0 m/s','font-size="11"') + `<circle cx="110" cy="185" r="10" fill="#ddd" stroke="#555"/>` + tx(126,190,'20 g','font-size="12"') + ar(110,173,110,140,'G',3) + tx(116,160,'2.0 m/s','font-size="11"')),
+ steps:[
+  {type:'clue', ph:'info', prompt:'Collect the clues. Convert grams to kg.'},
+  bl('sign','Components for the 40 g ball (+x right, +y up).',['p_x = 0.040 × 4.0 cos45° = {}','p_y = {} 0.040 × 4.0 sin45° = {}'],[nb(0.1131),PM('−'),nb(-0.1131)]),
+  bl('solve','Add all three (kg·m/s).',['P_x = 0.1131 − 0.090 + 0 = {}','P_y = −0.1131 + 0 + 0.040 = {}'],[nb(0.0231),nb(-0.0731)]),
+  bl('solve','Blob velocity (mass 0.090 kg).',['|P| = √(P_x² + P_y²) = {}'],[nb(0.0767)]),
+  {type:'num', ph:'solve', prompt:'Part A: speed of the blob.', sym:'v', unit:'m/s', ans:Math.hypot(0.16*Math.SQRT1_2-0.09,-0.16*Math.SQRT1_2+0.04)/0.09},
+  {type:'num', ph:'solve', prompt:'Part B: angle clockwise from the right (+x) direction.', sym:'θ', unit:'°', ans:Math.atan2(0.16*Math.SQRT1_2-0.04,0.16*Math.SQRT1_2-0.09)*180/Math.PI, slips:[{v:Math.atan2(0.16*Math.SQRT1_2-0.09,0.16*Math.SQRT1_2-0.04)*180/Math.PI,msg:'tan θ = |P_y| / P_x, measured from the x-axis.'}]},
+  pr('check','The blob moves right and DOWN. Does that match the signs?',[o('Yes',1),o('No')],[o('P_x > 0 and P_y < 0, so it is below the +x axis: clockwise',1),o('the heaviest ball always wins')])
+ ]})},
+{id:'24k', lv:24, title:'Elastic Head-On: 100 g vs 200 g', make:()=>({
+ text:`A [[100 g ball|m₁ = 0.100 kg]] moving [[right at 4.0 m/s|v₁ = +4.0 m/s]] collides head-on with a [[200 g ball|m₂ = 0.200 kg]] moving [[left at 3.0 m/s|v₂ = −3.0 m/s]]. The collision is [[perfectly elastic|momentum AND kinetic energy conserved|hidden]]. Find the velocity of each ball afterward.`,
+ fig: svg(260,90, `<line x1="10" y1="70" x2="250" y2="70" stroke="#555"/><circle cx="70" cy="55" r="12" fill="#f3e36a" stroke="#555"/>` + tx(56,32,'100 g','font-size="12"') + ar(84,55,130,55,'G',4) + tx(96,46,'4.0','font-size="11"') + `<circle cx="190" cy="52" r="16" fill="#a9c9c9" stroke="#555"/>` + tx(176,26,'200 g','font-size="12"') + ar(172,52,140,52,'G',4) + tx(142,44,'3.0','font-size="11"')),
+ steps:[
+  {type:'clue', ph:'info', prompt:'Collect the clues. Choose + = right.'},
+  {type:'mcq', ph:'law', prompt:'Easiest method for an elastic 1-D collision:', opts:[o('Go to the center-of-mass velocity, then reflect: v_f = 2V_cm − v_i',1,'This combines both conservation laws.'),o('Momentum alone',0,'One equation, two unknowns: you need energy too.'),o('Swap the velocities',0,'Only for EQUAL masses.')]},
+  bl('solve','Center-of-mass velocity.',['V_cm = (0.100×4.0 + 0.200×(−3.0)) / 0.300 = {} m/s'],[nb(-0.6667)]),
+  bl('solve','Reflect each velocity.',['(v_fx)₁ = 2(−0.667) − 4.0 = {} m/s','(v_fx)₂ = 2(−0.667) − (−3.0) = {} m/s'],[nb(-5.333),nb(1.667)]),
+  {type:'num', ph:'solve', prompt:'Part A: speed of the 100 g ball after.', sym:'|(v_fx)₁|', unit:'m/s', ans:16/3},
+  {type:'num', ph:'solve', prompt:'Part B: speed of the 200 g ball after.', sym:'|(v_fx)₂|', unit:'m/s', ans:5/3},
+  pr('solve','Part C: direction of the 100 g ball after.',[o('left',1),o('right')],[o('(v_fx)₁ = −5.33 m/s is negative',1),o('the light ball always keeps going')]),
+  pr('check','Check: relative speed before 7.0 m/s; after?',[o('7.0 m/s (1.667 − (−5.333))',1),o('0 m/s')],[o('in an elastic collision the balls separate as fast as they approached',1),o('the balls stick')])
+ ]})},
+{id:'24l', lv:24, title:'Concept: Pavement vs Grass Impulse', make:()=>({
+ text:`Two [[identical balls|same m]] are released from [[the same height|same speed just before landing]]. Ball A lands on [[hard pavement|bounces back up]]; ball B lands on [[softer grass|barely bounces; it mostly stops]]. Compare the impulses.`,
+ fig: svg(260,120, `<rect x="10" y="90" width="110" height="14" fill="#999"/>` + tx(30,116,'pavement (A)','font-size="11"') + `<rect x="140" y="90" width="110" height="14" fill="#7caf6a"/>` + tx(170,116,'grass (B)','font-size="11"') + `<circle cx="65" cy="40" r="10" fill="#ddd" stroke="#555"/>` + ar(55,30,55,80,'G',3) + ar(75,80,75,40,'O',3) + `<circle cx="195" cy="40" r="10" fill="#ddd" stroke="#555"/>` + ar(195,30,195,80,'G',3)),
+ steps:[
+  {type:'clue', ph:'info', prompt:'Collect the clues.'},
+  {type:'mcq', ph:'law', prompt:'Impulse equals…', opts:[o('the change in momentum, J = m(v_after − v_before)',1,'Impulse–momentum theorem.'),o('the force only',0,'Force times time; equivalently Δp.'),o('the time of contact',0,'Time alone is not impulse.')]},
+  bl('sign','Take + = up; both hit at speed v going down.',['Ball B (stops): Δp = m(0 − (−v)) = {}','Ball A (bounces up at u): Δp = m(u − (−v)) = {}'],[sl('mv',['0','2mv']),sl('m(u + v)',['m(u − v)','mv'])]),
+  pr('solve','Your answer:',[o('The impulse on A is greater than the impulse on B',1),o('They are equal'),o('The impulse on A is smaller')],[o('A reverses direction, so its Δp includes the bounce-back speed',1),o('same height means the same impulse'),o('grass pushes for longer, so its impulse is bigger')]),
+  pr('check','Grass does make the contact time longer. What does that change?',[o('It lowers the average FORCE, not the impulse',1),o('It increases the impulse')],[o('F_avg = J / Δt',1),o('longer time always means more impulse')])
+ ]})},
+{id:'24m', lv:24, title:'Toy Bus Rolls Down and Sticks to a Car', make:()=>({
+ text:`A toy bus [[starts from rest|v₀ = 0|hidden]] and rolls down a hill of height [[h = 280 cm|h = 2.80 m]]. It then [[collides inelastically with a toy car at rest and the two stick together|perfectly inelastic]]. The bus has [[ten times the mass of the car|m_bus = 10m, m_car = m]]. Find the final speed of the toys.`,
+ fig: svg(260,140, `<line x1="10" y1="40" x2="70" y2="40" stroke="#555"/><path d="M70,40 Q120,40 130,80 Q140,120 180,120" fill="none" stroke="#555"/><line x1="180" y1="120" x2="250" y2="120" stroke="#555"/><line x1="40" y1="40" x2="40" y2="120" stroke="#333" marker-end="url(#arK)" marker-start="url(#arK)"/>` + tx(44,84,'h = 2.80 m','font-size="11"') + `<rect x="18" y="22" width="34" height="18" fill="#f3e36a" stroke="#555"/>` + `<rect x="214" y="110" width="16" height="10" fill="#e07ad8" stroke="#555"/>` + tx(200,104,'car (m)','font-size="11"') + tx(10,16,'bus (10m)','font-size="11"')),
+ steps:[
+  {type:'clue', ph:'info', prompt:'Collect the clues. Convert cm to m.'},
+  {type:'mcq', ph:'unknown', prompt:'Plan:', opts:[o('Energy down the hill (gives the bus speed) → momentum in the collision',1,'Energy is fine on the hill; momentum is the tool for the sticking collision.'),o('Energy all the way',0,'Energy is LOST when they stick.'),o('Momentum all the way',0,'Gravity changes momentum on the hill.')]},
+  bl('solve','Stage 1: ½ m v² = m g h.',['v_bus = √(2 × 9.8 × 2.80) = {} m/s'],[nb(7.408)]),
+  bl('law','Stage 2: momentum.',['10m × 7.408 = ({}m) v_f'],[nb(11)]),
+  {type:'num', ph:'solve', prompt:'Final speed of the toys:', sym:'v_f', unit:'m/s', ans:10/11*Math.sqrt(2*9.8*2.8), slips:[{v:10/11*Math.sqrt(2*9.8*280),msg:'Convert 280 cm to 2.80 m.'},{v:Math.sqrt(2*9.8*2.8)/11,msg:'The bus carries 10m, not m.'}]},
+  pr('check','v_f is a bit less than the bus speed. Why?',[o('The light car adds only a little mass',1),o('Energy is conserved')],[o('total mass grows from 10m to 11m, so speed drops by 10/11',1),o('the hill slows them down')])
+ ]})},
+{id:'24n', lv:24, title:'Two Cars at an Intersection (Numbers)', make:()=>({
+ text:`Two cars collide at an intersection and [[stick together|perfectly inelastic, mass 2800 kg|hidden]]. [[Car A, 1200 kg|m_A]] was going [[east at 11 m/s|+x]]; [[car B, 1600 kg|m_B]] was going [[north at 22 m/s|+y]]. What is the speed of the cars after the collision?`,
+ fig: svg(240,180, `<rect x="20" y="60" width="44" height="22" fill="#f3e36a" stroke="#555"/>` + tx(28,76,'A','font-size="12"') + ar(66,71,116,71,'G',4) + tx(78,62,'11 m/s','font-size="11"') + `<rect x="120" y="120" width="22" height="44" fill="#a9c9c9" stroke="#555"/>` + tx(126,146,'B','font-size="12"') + ar(131,118,131,80,'G',4) + tx(138,104,'22 m/s','font-size="11"') + ar(131,71,170,20,'O',4) + tx(174,22,'v_f',IT('O'))),
+ steps:[
+  {type:'clue', ph:'info', prompt:'Collect the clues.'},
+  bl('solve','Momentum components (kg·m/s).',['p_x = 1200 × 11 = {}','p_y = 1600 × 22 = {}'],[nb(13200),nb(35200)]),
+  bl('solve','Total momentum size.',['|p| = √(13200² + 35200²) = {}'],[nb(37594)]),
+  {type:'num', ph:'solve', prompt:'Speed after the collision:', sym:'v_f', unit:'m/s', ans:Math.hypot(13200,35200)/2800, slips:[{v:48400/2800,msg:'The momenta are perpendicular: use Pythagoras, not addition.'},{v:Math.hypot(11,22),msg:'Combine MOMENTA, then divide by the total mass.'}]},
+  pr('check','13.4 m/s is between 11 and 22 m/s. Reasonable?',[o('Yes',1),o('No')],[o('the stuck pair moves slower than the faster car but has a big combined momentum',1),o('the speed must be 33 m/s')])
  ]})},
 {id:'23a', lv:23, title:'How to Read the Velocity Graphs', make:()=>({
  text:`In the lab, motion detectors record each cart's velocity. The <b>red</b> curve is cart 1 (Velocity 1) and the <b>blue</b> curve is cart 2 (Velocity 2). [[Positive velocity|moving AWAY from the detector side you defined as +|hidden]] and [[negative velocity|moving the other way|hidden]] tell you the direction. You select a short, flat stretch with the bracket tool and read the [[mean|average of the selected samples|hidden]] in the statistics box.`,
