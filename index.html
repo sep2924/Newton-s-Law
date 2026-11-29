@@ -572,6 +572,9 @@ const PH = [
 const SHORT = ['Info','Unknown','System','FBD','Sign','ΣF = ma','Link','Solve'];
 const PHI = Object.fromEntries(PH.map((p,i)=>[p[0],i]));
 PHI.check = PHI.solve;
+const MOM = lv => lv>=18;
+const phName = (ph,lv) => (ph==='law'&&MOM(lv)) ? 'Write the momentum law (p before = p after, or J = Δp)' : PH[PHI[ph]][1];
+const phShort = (ph,lv) => (ph==='law'&&MOM(lv)) ? 'p law' : SHORT[PHI[ph]];
 
 /* ================= LEVELS & MISSIONS ================= */
 const LEVELS = [
@@ -2005,15 +2008,18 @@ const MS = [
   pr('check','The middle glider moves very slowly. Why?',[o('The two outer momenta nearly cancel',1),o('It is the heaviest')],[o('−0.123 and +0.106 are almost equal',1),o('heavy objects never move')])
  ]})},
 {id:'24h', lv:24, title:'Momentum Vectors: Final Momentum of Particle 1', make:()=>({
- text:`Two particles collide and bounce apart. The graph shows [[(p_i)₁ = (−4, 1) kg·m/s|read from the grid]], [[(p_i)₂ = (2, 3) kg·m/s|read from the grid]], and [[(p_f)₂ = (1, −2) kg·m/s|read from the grid]]. Find the final momentum of particle 1, (p_f)₁, as x- and y-components.`,
- fig: svg(240,220, (()=>{let g='';for(let i=0;i<=8;i++){g+=`<line x1="${20+i*25}" y1="10" x2="${20+i*25}" y2="210" stroke="#ddd"/><line x1="20" y1="${10+i*25}" x2="220" y2="${10+i*25}" stroke="#ddd"/>`;}return g;})() + `<line x1="20" y1="110" x2="220" y2="110" stroke="#555"/><line x1="120" y1="10" x2="120" y2="210" stroke="#555"/>` + ar(120,110,20,85,'G',3) + tx(22,78,'(p_i)₁','font-size="11"') + ar(120,110,170,35,'G',3) + tx(174,34,'(p_i)₂','font-size="11"') + ar(120,110,145,160,'O',3) + tx(150,170,'(p_f)₂','font-size="11"') + tx(224,114,'px','font-size="10"') + tx(124,18,'py','font-size="10"') + tx(196,124,'4','font-size="10"') + tx(22,124,'−4','font-size="10"')),
+ text:`Two particles [[collide and bounce apart|an isolated collision: total momentum is conserved|hidden]]. The figure shows the [[initial momenta of both particles|(p_i)₁ and (p_i)₂: read them from the grid]] and the [[final momentum of particle 2|(p_f)₂: read it from the grid]]. [[Each grid square is 1 kg·m/s|read the arrow TIPS as (x, y)]]. What is the final momentum of particle 1? Enter the x- and y-components.`,
+ fig: svg(300,300, (()=>{let g='';for(let i=0;i<=8;i++){g+=`<line x1="${30+i*30}" y1="30" x2="${30+i*30}" y2="270" stroke="#ddd"/><line x1="30" y1="${30+i*30}" x2="270" y2="${30+i*30}" stroke="#ddd"/>`;}return g;})() + `<line x1="30" y1="150" x2="270" y2="150" stroke="#555"/><line x1="150" y1="30" x2="150" y2="270" stroke="#555"/>` + [-4,-2,2,4].map(k=>tx(150+k*30-6,166,String(k).replace('-','−'),'font-size="11"')+tx(132,150-k*30+4,String(k).replace('-','−'),'font-size="11"')).join('') + ar(150,150,30,120,'G',3) + tx(34,112,'(p_i)₁','font-size="12"') + ar(150,150,210,60,'G',3) + tx(214,58,'(p_i)₂','font-size="12"') + ar(150,150,180,210,'O',3) + tx(186,222,'(p_f)₂','font-size="12"') + tx(274,154,'px','font-size="11"') + tx(154,24,'py (kg·m/s)','font-size="11"')),
  steps:[
-  {type:'clue', ph:'info', prompt:'Read each arrow tip from the grid (one square = 1 kg·m/s).'},
-  {type:'mcq', ph:'law', prompt:'Which rule gives (p_f)₁?', opts:[o('Total momentum before = total after, separately for x and y',1,'No outside forces in the collision.'),o('(p_f)₁ = −(p_f)₂',0,'That is true only if the total momentum is zero.'),o('(p_f)₁ = (p_i)₁',0,'Particle 1 is pushed by particle 2.')]},
-  bl('solve','Total initial momentum.',['P_x = −4 + 2 = {}','P_y = 1 + 3 = {}'],[nb(-2),nb(4)]),
-  bl('solve','Subtract what particle 2 leaves with.',['(p_fx)₁ = −2 − 1 = {}','(p_fy)₁ = 4 − (−2) = {}'],[nb(-3),nb(6)]),
-  {type:'mcq', ph:'solve', prompt:'Answer to type in Mastering:', opts:[o('−3, 6',1,'(p_f)₁ = (−3, 6) kg·m/s'),o('−3, 2',0,'Subtracting −2 adds 2: 4 + 2 = 6.'),o('−1, 2',0,'Subtract particle 2\'s FINAL momentum from the TOTAL, not add it.'),o('3, −6',0,'Check the signs: P − (p_f)₂.')]},
-  pr('check','Check: add (p_f)₁ and (p_f)₂. You should get…',[o('(−2, 4), the same as before',1),o('(0, 0)')],[o('momentum is conserved',1),o('momenta always cancel after a collision')])
+  {type:'clue', ph:'info', prompt:'Collect the clues. The numbers are NOT in the text: they are in the picture.'},
+  bl('info','Read each arrow TIP from the grid (x, y), in kg·m/s.',['(p_i)₁ = ( {} , {} )','(p_i)₂ = ( {} , {} )','(p_f)₂ = ( {} , {} )'],[nb(-4),nb(1),nb(2),nb(3),nb(1),nb(-2)]),
+  pr('law','Which rule connects these arrows?',[o('Total momentum before = total momentum after',1),o('Each particle keeps its own momentum'),o('Final momenta add to zero')],[o('the collision forces are internal (action–reaction), so they cancel for the pair',1),o('momentum is conserved for each object separately'),o('particles always bounce apart with opposite momenta')]),
+  {type:'mcq', ph:'law', prompt:'Rearrange (p_i)₁ + (p_i)₂ = (p_f)₁ + (p_f)₂ for the unknown:', opts:[o('(p_f)₁ = (p_i)₁ + (p_i)₂ − (p_f)₂',1,'Move (p_f)₂ to the other side: it gets subtracted.'),o('(p_f)₁ = (p_i)₁ + (p_i)₂ + (p_f)₂',0,'(p_f)₂ is on the SAME side as (p_f)₁, so it must be subtracted.'),o('(p_f)₁ = −(p_f)₂',0,'Only true if the total momentum is zero; here it is not.')]},
+  bl('solve','Do x and y separately. First the total before.',['P_x = (−4) + 2 = {}','P_y = 1 + 3 = {}'],[nb(-2),nb(4)]),
+  {type:'num', ph:'solve', prompt:'x-component: (p_fx)₁ = P_x − (p_fx)₂ = −2 − 1 =', sym:'(p_fx)₁', unit:'kg·m/s', ans:-3, slips:[{v:-1,msg:'Subtract (p_f)₂: −2 − (+1) = −3.'},{v:3,msg:'Watch the sign: P_x is −2.'}]},
+  {type:'num', ph:'solve', prompt:'y-component: (p_fy)₁ = P_y − (p_fy)₂ = 4 − (−2) =', sym:'(p_fy)₁', unit:'kg·m/s', ans:6, slips:[{v:2,msg:'Subtracting a negative ADDS: 4 − (−2) = 6.'},{v:-6,msg:'Check the sign: 4 − (−2) is positive.'}]},
+  pr('check','Picture check: where does (p_f)₁ = (−3, 6) point?',[o('Up and to the left',1),o('Down and to the right')],[o('particle 2 left going down-right, so particle 1 must carry the extra up-left momentum',1),o('final momenta always point down')]),
+  {type:'mcq', ph:'check', prompt:'Last check: (p_f)₁ + (p_f)₂ = (−3 + 1, 6 − 2) = ?', opts:[o('(−2, 4), the same as the total before',1,'Conserved. Type −3, 6 in Mastering.'),o('(0, 0)',0,'Add the components again: −3 + 1 and 6 + (−2).'),o('(−4, 8)',0,'Add (p_f)₂, do not double (p_f)₁.')]}
  ]})},
 {id:'24i', lv:24, title:'Weather Rocket Explodes', make:()=>({
  text:`A [[1500 kg|M = 1500 kg]] weather rocket [[accelerates upward at 10 m/s²|a = 10 m/s² from rest]]. It explodes [[2.0 s after liftoff|t = 2.0 s]] into two fragments, [[one twice as massive as the other|1000 kg and 500 kg]]. The lighter fragment [[traveled straight up|v_L upward]] and reached a [[maximum height of 530 m|at the top, v = 0]] above the ground. What was the velocity of the heavier fragment just after the explosion?`,
@@ -2608,7 +2614,7 @@ function startMission(id){
 }
 
 function renderMission(){
-  const {m,d} = cur, L = LEVELS[m.lv-1];
+  const {m,d} = cur, L = LEVELS.find(l=>l.n===m.lv);
   document.getElementById('app').innerHTML = `<div class="mission">
    <div>
     <div class="card"><div class="mt">Chapter ${(CHAPTERS.find(c=>c.levels.includes(L.n))||{n:''}).n} · Level ${L.n} · ${L.name}</div><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap"><div class="ptitle">${m.title}</div><div style="display:flex;gap:6px"><button class="nt" style="font-size:14px;padding:6px 12px" onclick="saveMission()"> Save</button><button class="nt" style="font-size:14px;padding:6px 12px" onclick="resetMission()">↺ Reset</button></div></div><div class="ptext" id="ptext"></div>${d.fig?`<div class="fig">${d.fig}</div>`:''}</div>
@@ -2628,7 +2634,7 @@ function renderMission(){
     <div class="tracker" id="tracker"></div>
     <div class="card" id="step"></div>
     <div class="small" id="stepnav" style="margin:-8px 4px 14px"></div>
-    <div class="card checklist"><h4> Physicist's Checklist</h4><ol id="cl">${PH.map(p=>`<li data-p="${p[0]}"><div>${p[1]}<small>${p[2]}</small></div></li>`).join('')}</ol></div>
+    <div class="card checklist"><h4> Physicist's Checklist</h4><ol id="cl">${PH.map(p=>`<li data-p="${p[0]}"><div>${phName(p[0],m.lv)}<small>${(p[0]==='law'&&MOM(m.lv))?'Momentum is conserved when only internal forces act; impulse J = Δp when an outside force acts':(p[0]==='link'&&MOM(m.lv))?'Stages: the output of one stage (a speed) is the input of the next':p[2]}</small></div></li>`).join('')}</ol></div>
    </div></div>`;
   initNotes(); renderStep();
 }
@@ -2653,11 +2659,11 @@ function addChips(arr,u){ if(!arr) return; cur.newChip = cur.chips.length; arr.f
 function renderStep(){
   const {d} = cur, s = d.steps[cur.i];
   cur.max = Math.max(cur.max||0, cur.i);
-  document.getElementById('tracker').innerHTML = d.steps.map((x,i)=>`<div class="tk ${x.st.solved?'ok':''} ${i===cur.i?'on':''} ${i<=cur.max?'go':''}" ${i<=cur.max?`onclick="goStep(${i})" title="${i===cur.max?'Where you left off':'Review this step'}"`:''}>${x.st.solved?'✓':(i+1)} ${SHORT[PHI[x.ph]]}</div>`).join('');
+  document.getElementById('tracker').innerHTML = d.steps.map((x,i)=>`<div class="tk ${x.st.solved?'ok':''} ${i===cur.i?'on':''} ${i<=cur.max?'go':''}" ${i<=cur.max?`onclick="goStep(${i})" title="${i===cur.max?'Where you left off':'Review this step'}"`:''}>${x.st.solved?'✓':(i+1)} ${phShort(x.ph,cur.m.lv)}</div>`).join('');
   document.querySelectorAll('#cl li').forEach(li=>li.classList.toggle('on', PHI[li.dataset.p]===PHI[s.ph]));
   renderText(); renderChips();
   const box = document.getElementById('step');
-  const head = `<div class="phase">Step ${cur.i+1}/${d.steps.length} · ${PH[PHI[s.ph]][1]}</div>`;
+  const head = `<div class="phase">Step ${cur.i+1}/${d.steps.length} · ${phName(s.ph,cur.m.lv)}</div>`;
   ({clue:stepClue, mcq:stepMcq, multi:stepMulti, num:stepNum, eq:stepEq, fbd:stepFbd, blank:stepBlank, pair:stepPair, draw:stepDraw})[s.type](s, box, s.st.solved && cur.i<cur.max ? head.replace('<div class="phase">','<div class="phase" style="background:#fff3d6;color:#8a6200"> Reviewing · ') : head);
   if(s.why){ const ph = box.querySelector('.phase'); if(ph) ph.insertAdjacentHTML('afterend', `<div class="whybox"><b>Why this step?</b> ${s.why}</div>`); }
   if(s.st.solved) review(s, box);
