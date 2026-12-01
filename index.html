@@ -572,9 +572,10 @@ const PH = [
 const SHORT = ['Info','Unknown','System','FBD','Sign','ΣF = ma','Link','Solve'];
 const PHI = Object.fromEntries(PH.map((p,i)=>[p[0],i]));
 PHI.check = PHI.solve;
-const MOM = lv => lv>=18;
-const phName = (ph,lv) => (ph==='law'&&MOM(lv)) ? 'Write the momentum law (p before = p after, or J = Δp)' : PH[PHI[ph]][1];
-const phShort = (ph,lv) => (ph==='law'&&MOM(lv)) ? 'p law' : SHORT[PHI[ph]];
+const MOM = lv => lv>=18 && lv<=24;
+const WK = lv => lv===25 || lv===26;
+const phName = (ph,lv) => (ph==='law'&&WK(lv)) ? 'Write the work or energy equation (W = F Δr cos θ, K = ½mv², F = kx)' : (ph==='law'&&MOM(lv)) ? 'Write the momentum law (p before = p after, or J = Δp)' : PH[PHI[ph]][1];
+const phShort = (ph,lv) => (ph==='law'&&WK(lv)) ? 'W / E law' : (ph==='law'&&MOM(lv)) ? 'p law' : SHORT[PHI[ph]];
 
 /* ================= LEVELS & MISSIONS ================= */
 const LEVELS = [
@@ -601,12 +602,15 @@ const LEVELS = [
  {n:21, name:'Class Problems: Momentum', desc:'Rubber ball bounce, is momentum conserved?, sticking cars, explosion, bullet in a block, 2-D clay, door, snow'},
  {n:22, name:'Review Questions: Momentum', desc:'Car hits truck (2-D), elastic M on 3M, head-on balls, 45° balls, spring blocks, momentum as a vector, rocket, tennis'},
  {n:24, name:'More 2-D Collisions and Bounces', desc:'Cars at angles, clay balls, floor force, rescue rocket, explosions, gliders, momentum vectors, elastic head-on, toy bus'},
+ {n:25, name:'Work by Constant Forces and the Dot Product', desc:'Kinetic energy ratios, W = F Δr cos θ, dot products, gravity on an incline, the piano ropes'},
+ {n:26, name:'Springs, Force Graphs and Thermal Energy', desc:'Area under F–x, Hooke\'s law, spring energy intervals, truck springs, skidding car'},
  {n:23, name:'Lab Week 9: Impulse and Momentum', desc:'Read the velocity graphs, check J = Δp on the incline, and test conservation of momentum in three collisions'}
 ];
 
 const CHAPTERS = [
  {n:7, title:"Newton's Laws: Ropes, Pulleys and Inclines", levels:[1,2,3,4,5,6,7,8,9]},
  {n:8, title:'Circular Motion and Motion in a Plane', levels:[10,11,12,13,14,15,16,17]},
+ {n:9, title:'Work and Kinetic Energy', levels:[25,26]},
  {n:11, title:'Impulse and Momentum', levels:[18,19,20,21,22,24]},
  {n:'11 Lab', title:'Week 9 Lab: Impulse and Momentum (your data)', levels:[23]}
 ];
@@ -2090,6 +2094,157 @@ const MS = [
   {type:'num', ph:'solve', prompt:'Speed after the collision:', sym:'v_f', unit:'m/s', ans:Math.hypot(13200,35200)/2800, slips:[{v:48400/2800,msg:'The momenta are perpendicular: use Pythagoras, not addition.'},{v:Math.hypot(11,22),msg:'Combine MOMENTA, then divide by the total mass.'}]},
   pr('check','13.4 m/s is between 11 and 22 m/s. Reasonable?',[o('Yes',1),o('No')],[o('the stuck pair moves slower than the faster car but has a big combined momentum',1),o('the speed must be 33 m/s')])
  ]})},
+/* ---------- LEVEL 25: WORK BY CONSTANT FORCES AND THE DOT PRODUCT ---------- */
+{id:'25a', lv:25, title:'Mother and Son: Same Kinetic Energy', make:()=>({
+ text:`A mother has [[four times the mass|m_m = 4 m_s]] of her young son. Both are running with [[the same kinetic energy|K_m = K_s]]. What is the ratio v_s / v_m of their speeds?`,
+ fig: svg(260,120, `<line x1="10" y1="100" x2="250" y2="100" stroke="#555"/><rect x="40" y="30" width="34" height="70" fill="#a9c9c9" stroke="#555"/>` + tx(40,24,'mother 4m','font-size="12"') + ar(78,60,118,60,'B',3) + tx(84,52,'v_m','font-size="12" font-style="italic"') + `<rect x="160" y="62" width="22" height="38" fill="#f3e36a" stroke="#555"/>` + tx(150,56,'son m','font-size="12"') + ar(186,80,236,80,'B',3) + tx(196,72,'v_s','font-size="12" font-style="italic"')),
+ steps:[
+  {type:'clue', ph:'info', prompt:'Collect the clues. There are no numbers for the speeds: this is a ratio problem.'},
+  {type:'mcq', ph:'unknown', prompt:'Which formula links mass, speed, and kinetic energy?', opts:[o('K = ½ m v²',1,'Kinetic energy grows with the SQUARE of the speed.'),o('K = m v',0,'That is momentum, not kinetic energy.'),o('K = m g h',0,'That is gravitational potential energy.')]},
+  bl('law','Set the two kinetic energies equal.',['½ ({} m_s) v_m² = ½ m_s v_s²','Cancel ½ and m_s: v_s² = {} v_m²'],[nb(4),nb(4)]),
+  {type:'num', ph:'solve', prompt:'Take the square root. v_s / v_m =', sym:'v_s/v_m', unit:'', ans:2, slips:[{v:4,msg:'That is v_s² / v_m². Take the square root.'},{v:0.5,msg:'That is v_m / v_s. The lighter son must be faster.'}]},
+  pr('check','The son is 4 times lighter but only 2 times faster. Why not 4 times?',[o('Because K depends on v², so doubling v already gives 4 times the K',1),o('Because the mother runs harder')],[o('(2v)² = 4v², which makes up for the factor of 4 in mass',1),o('energy does not depend on speed')])
+ ]})},
+{id:'25b', lv:25, title:'Rope Stops a Sliding Box', make:()=>({
+ text:`A [[25 kg|m = 25 kg]] box [[sliding to the left|displacement points LEFT]] across a horizontal surface is brought to a halt in a distance of [[55 cm|Δr = 0.55 m]] by a horizontal rope [[pulling to the right with 17 N tension|T = 17 N, pointing RIGHT]]. Find the work done by tension and the work done by gravity.`,
+ fig: svg(280,120, `<line x1="10" y1="90" x2="270" y2="90" stroke="#555"/><rect x="110" y="50" width="50" height="40" fill="#f4dcd2" stroke="#555"/>` + tx(122,75,'25 kg','font-size="12"') + `<line x1="160" y1="70" x2="250" y2="70" stroke="#c9a45a" stroke-width="3"/>` + ar(160,40,220,40,'R',3) + tx(190,32,'T = 17 N','font-size="12"') + ar(110,108,50,108,'B',3) + tx(40,104,'Δr = 0.55 m','font-size="11"')),
+ steps:[
+  {type:'clue', ph:'info', prompt:'Collect the clues. Watch the DIRECTIONS: which way is the box moving, and which way does the rope pull?'},
+  {type:'fbd', ph:'fbd', prompt:'Click each force that acts ON the box.', forces:[
+   {l:'Weight mg (down)', a:-90, ok:1, why:'Gravity always acts.'},
+   {l:'Normal n (up)', a:90, ok:1, why:'The surface supports the box.'},
+   {l:'Tension T (right)', a:0, ok:1, why:'The rope pulls to the right.'},
+   {l:'"Force of motion" (left)', a:180, ok:0, why:'Moving objects do not need a force to keep moving. Nothing pushes the box left.'}
+  ], explain:'Only the rope is along the motion; n and mg are perpendicular to it.'},
+  {type:'mcq', ph:'law', prompt:'Work done by a constant force:', opts:[o('W = F Δr cos θ, where θ is the angle between F and Δr',1,'Only the part of F along the displacement does work.'),o('W = F Δr always',0,'Only when F points the same way as Δr.'),o('W = m g Δr',0,'That would be gravity on a VERTICAL displacement.')]},
+  bl('sign','Angles between each force and the displacement (leftward).',['Tension (right): θ = {}°','Gravity (down): θ = {}°'],[nb(180),nb(90)]),
+  {type:'num', ph:'solve', prompt:'Part A: W_T = 17 × 0.55 × cos 180° =', sym:'W_T', unit:'J', ans:-17*0.55, slips:[{v:17*0.55,msg:'The rope pulls OPPOSITE to the motion, so the work is negative.'},{v:-17*55,msg:'Convert 55 cm to 0.55 m.'}]},
+  {type:'mcq', ph:'solve', prompt:'Part B: work done by gravity:', opts:[o('0 J',1,'Gravity is perpendicular to the horizontal motion: cos 90° = 0.'),o('−135 J',0,'That is mg × 0.55. Gravity does not point along the motion.'),o('+135 J',0,'The box does not move up or down.')]},
+  pr('check','The tension does negative work. What does that mean?',[o('The rope takes kinetic energy away from the box',1),o('The rope gives the box energy')],[o('negative work means energy is transferred OUT, so the box slows down and stops',1),o('negative work is impossible')])
+ ]})},
+{id:'25c', lv:25, title:'Dot Product of Two Drawn Vectors', make:()=>({
+ text:`Evaluate the dot product A · B of the pair of vectors in the figure. Vector A has [[length 3|A = 3]], vector B has [[length 5|B = 5]], and the [[angle between them is 40°|α = 40° (tail to tail)]].`,
+ fig: svg(260,150, `<line x1="30" y1="80" x2="150" y2="25" stroke="#2a7ab0" stroke-width="4" marker-end="url(#arB)"/>` + tx(156,26,'A','font-size="15" font-style="italic"') + tx(76,46,'3','font-size="14"') + `<line x1="30" y1="80" x2="230" y2="130" stroke="#2a7ab0" stroke-width="4" marker-end="url(#arB)"/>` + tx(236,136,'B','font-size="15" font-style="italic"') + tx(120,124,'5','font-size="14"') + `<path d="M70,62 A44,44 0 0 1 72,90" fill="none" stroke="#555"/>` + tx(78,82,'40°','font-size="13"')),
+ steps:[
+  {type:'clue', ph:'info', prompt:'Collect the clues from the figure.'},
+  {type:'mcq', ph:'law', prompt:'Which formula do you use when you know the lengths and the angle?', opts:[o('A · B = A B cos α',1,'Lengths and the angle between the tails.'),o('A · B = A_x B_x + A_y B_y',0,'That needs components, which we do not have.'),o('A · B = A B sin α',0,'Sine belongs to the CROSS product.')]},
+  pr('law','Is the angle 40° the correct α to use?',[o('Yes',1),o('No, use 90° − 40°')],[o('the vectors are drawn tail to tail and 40° is the angle between them',1),o('the angle is always measured from the x-axis')]),
+  bl('solve','Plug in.',['A · B = 3 × 5 × cos 40° = 15 × {}'],[nb(Math.cos(40*Math.PI/180))]),
+  {type:'num', ph:'solve', prompt:'Part A: A · B =', sym:'A·B', unit:'', ans:15*Math.cos(40*Math.PI/180), slips:[{v:15*Math.sin(40*Math.PI/180),msg:'Use cosine, not sine.'},{v:15,msg:'Multiply by cos 40°.'}]},
+  pr('check','The dot product is positive. Why?',[o('The angle is less than 90°',1),o('Dot products are always positive')],[o('cos α > 0 for α < 90°: the vectors point roughly the same way',1),o('both lengths are positive, so the product is positive')]),
+  {type:'mcq', ph:'check', prompt:'Parts B and C use Figures 2 and 3 with the same method. If two vectors make an angle greater than 90°, their dot product is…', opts:[o('negative',1,'cos α < 0 when α > 90°.'),o('zero',0,'Zero only at exactly 90°.'),o('still positive',0,'Cosine is negative past 90°.')]}
+ ]})},
+{id:'25d', lv:25, title:'Dot Product: Angle Form and Component Form', make:()=>({
+ text:`The dot product is one way of multiplying two vectors. Part A: the figure shows A with [[length 3|A = 3]] and B with [[length 4|B = 4]], [[60° apart|α = 60°]]. Part B: [[C = 2î + 4ĵ|C_x = 2, C_y = 4]] and [[D = 3î − ĵ|D_x = 3, D_y = −1]]. Find both dot products.`,
+ fig: svg(260,150, `<line x1="30" y1="75" x2="150" y2="22" stroke="#2a4ab0" stroke-width="3" marker-end="url(#arB)"/>` + tx(156,22,'A','font-size="15" font-style="italic"') + tx(86,40,'3','font-size="13"') + `<line x1="30" y1="75" x2="180" y2="140" stroke="#2a4ab0" stroke-width="3" marker-end="url(#arB)"/>` + tx(186,146,'B','font-size="15" font-style="italic"') + tx(100,126,'4','font-size="13"') + `<path d="M74,56 A48,48 0 0 1 72,96" fill="none" stroke="#555"/>` + tx(80,82,'60°','font-size="13"')),
+ steps:[
+  {type:'clue', ph:'info', prompt:'Collect the clues for both parts.'},
+  pr('law','Which form do you use for each part?',[o('A: A B cos α;  B: C_x D_x + C_y D_y',1),o('A: components;  B: lengths and angle')],[o('use the information you are GIVEN: an angle in A, components in B',1),o('it never matters which form you use first')]),
+  bl('solve','Part A.',['A · B = 3 × 4 × cos 60° = 12 × {} = {}'],[nb(0.5),nb(6)]),
+  bl('solve','Part B: multiply matching components, then add.',['C · D = (2)(3) + (4)({})','= 6 + ({}) = {}'],[nb(-1),nb(-4),nb(2)]),
+  {type:'mcq', ph:'solve', prompt:'Answers to type in Mastering:', opts:[o('A · B = 6, C · D = 2',1,'Both parts done.'),o('A · B = 10.4, C · D = 2',0,'10.4 uses sin 60°. Use cos 60° = 0.5.'),o('A · B = 6, C · D = 10',0,'D_y is −1: (4)(−1) = −4.'),o('A · B = 6, C · D = (6, −4)',0,'A dot product is a single NUMBER, not a vector.')]},
+  pr('check','The answer to a dot product is…',[o('a scalar (a plain number)',1),o('a vector')],[o('that is why work, W = F · Δr, has no direction',1),o('it points along the bigger vector')])
+ ]})},
+{id:'25e', lv:25, title:'Air Compressor Dragged Up an Incline', make:()=>({
+ text:`A [[25 kg|m = 25 kg]] air compressor is dragged up a rough incline from [[r₁ = (1.3î + 1.3ĵ) m|start point]] to [[r₂ = (8.3î + 3.5ĵ) m|end point]], where [[the y-axis is vertical|gravity points along −ĵ]]. How much work does gravity do on the compressor?`,
+ fig: svg(260,160, `<polygon points="20,140 240,140 240,60" fill="#dfe6ea" stroke="#9aa"/>` + `<circle cx="60" cy="126" r="5" fill="#2a7ab0"/>` + tx(40,116,'r₁','font-size="13"') + `<circle cx="210" cy="72" r="5" fill="#2a7ab0"/>` + tx(196,60,'r₂','font-size="13"') + ar(66,124,202,76,'B',3) + tx(116,90,'Δr','font-size="13" font-style="italic"') + ar(140,30,140,70,'R',3) + tx(146,52,'F_G','font-size="13" font-style="italic"') + tx(14,24,'y ↑  x →','font-size="11" fill="#555"')),
+ steps:[
+  {type:'clue', ph:'info', prompt:'Collect the clues. Note that friction and the pulling force are NOT asked about.'},
+  {type:'mcq', ph:'unknown', prompt:'Plan:', opts:[o('Find Δr = r₂ − r₁ and F_G in component form, then W = F_G · Δr',1,'The dot product in components is the cleanest way.'),o('Use the length of the incline times mg',0,'Gravity is not along the incline.'),o('You need the friction coefficient',0,'Only gravity\'s work is asked.')]},
+  bl('solve','Displacement (m).',['Δx = 8.3 − 1.3 = {}','Δy = 3.5 − 1.3 = {}'],[nb(7),nb(2.2)]),
+  bl('sign','Gravity in components (N).',['F_G = (0) î + ({}) ĵ'],[nb(-245)]),
+  bl('law','Dot product.',['W = (0)(7.0) + (−245)({})'],[nb(2.2)]),
+  {type:'num', ph:'solve', prompt:'Work done by gravity:', sym:'W', unit:'J', ans:-245*2.2, slips:[{v:245*2.2,msg:'Gravity points DOWN while the compressor rises: negative work.'},{v:-245*Math.hypot(7,2.2),msg:'Only the VERTICAL part of Δr counts for gravity.'}]},
+  pr('check','The horizontal 7.0 m did not matter. Why?',[o('Gravity has no horizontal component',1),o('7.0 m is too small')],[o('F_x = 0, so F_x Δx = 0: gravity\'s work depends only on the change in height',1),o('horizontal motion never involves work')])
+ ]})},
+{id:'25f', lv:25, title:'Lowering a Piano with Two Ropes', make:()=>({
+ text:`Two ropes are used to [[lower a 255 kg piano 5.80 m|Δr = 5.80 m, DOWNWARD]] from a second-story window to the ground. The forces are [[F_G = 2500 N|straight down]], [[T₁ = 1830 N at 60° above the horizontal|up and to the left]], and [[T₂ = 1295 N at 45° above the horizontal|up and to the right]]. How much work is done by each of the three forces?`,
+ fig: svg(280,220, `<rect x="70" y="110" width="140" height="22" fill="#d9a07a" stroke="#555"/><rect x="80" y="132" width="8" height="40" fill="#d9a07a"/><rect x="194" y="132" width="8" height="40" fill="#d9a07a"/>` + ar(130,110,90,40,'R',3) + tx(46,40,'T₁ 1830 N','font-size="12"') + tx(88,100,'60°','font-size="11"') + ar(150,110,200,60,'R',3) + tx(200,56,'T₂ 1295 N','font-size="12"') + tx(186,104,'45°','font-size="11"') + ar(140,120,140,206,'R',3) + tx(148,200,'F_G 2500 N','font-size="12"') + ar(250,90,250,170,'B',3) + tx(232,186,'Δr 5.80 m','font-size="11"')),
+ steps:[
+  {type:'clue', ph:'info', prompt:'Collect the clues. The displacement is straight DOWN.'},
+  pr('sign','What angle does each force make with Δr (down)?',[o('F_G: 0°;  T₁: 90° + 60° = 150°;  T₂: 90° + 45° = 135°',1),o('F_G: 0°;  T₁: 60°;  T₂: 45°')],[o('the given angles are measured from the horizontal, but θ must be measured from the DOWNWARD displacement',1),o('use the angle printed in the figure directly')]),
+  bl('solve','Work by gravity.',['W_G = 2500 × 5.80 × cos 0° = {} J'],[nb(14500)]),
+  bl('solve','Work by the ropes (use the vertical part of each tension).',['W₁ = −(1830 sin 60°)(5.80) = {} J','W₂ = −(1295 sin 45°)(5.80) = {} J'],[nb(-1830*Math.sin(Math.PI/3)*5.8),nb(-1295*Math.SQRT1_2*5.8)]),
+  {type:'mcq', ph:'solve', prompt:'Answer to type in Mastering (W_G, W₁, W₂ in J):', opts:[o('1.45×10⁴, −9.19×10³, −5.31×10³',1,'Gravity gives energy; both ropes take energy away.'),o('1.45×10⁴, −5.31×10³, −5.31×10³',0,'Each rope has its own angle: 1830 sin 60°, not cos 60°.'),o('1.45×10⁴, 9.19×10³, 5.31×10³',0,'The ropes pull UP while the piano goes DOWN: negative work.'),o('1.45×10⁴, −5.31×10³, −3.75×10³',0,'Use sin of the angle above the horizontal for the vertical part.')]},
+  pr('check','Add them: W_net ≈ 0. What does that tell you?',[o('The piano is lowered at constant speed',1),o('The piano speeds up')],[o('W_net = ΔK = 0, so the kinetic energy does not change',1),o('zero net work means nothing moves')])
+ ]})},
+{id:'25g', lv:25, title:'Tactics Box: Box Lowered Down a Smooth Incline', make:()=>({
+ text:`A box with [[weight F_G = 2.00 N|straight down]] is lowered by a rope down a [[smooth plane|no friction]] inclined at [[φ = 30.0°|angle above the horizontal]]. The [[normal force is 1.73 N|perpendicular to the plane]], the [[tension is 1.00 N|up the slope]], and the [[displacement is 1.80 m down the incline|Δr = 1.80 m, down the slope]]. Find the work done by gravity (then by the normal force and by tension).`,
+ fig: figIncline({th:30, blocks:[{d:150, w:44, h:32, l:'box'}]}),
+ steps:[
+  {type:'clue', ph:'info', prompt:'Collect the clues.'},
+  {type:'fbd', ph:'fbd', prompt:'Click each force that acts ON the box.', forces:[
+   {l:'Weight F_G (straight down)', a:-90, ok:1, why:'Gravity always acts.'},
+   {l:'Normal n (perpendicular to the plane)', a:60, ok:1, why:'The plane pushes perpendicular to its surface.'},
+   {l:'Tension T (up the slope)', a:150, ok:1, why:'The rope holds the box back.'},
+   {l:'Friction (up the slope)', a:150, ok:0, why:'The plane is SMOOTH: no friction.'}
+  ], explain:'Three forces, and each makes a different angle with Δr.'},
+  pr('sign','Angle between F_G (down) and Δr (down the slope)?',[o('60°',1),o('30°')],[o('the slope is 30° below the horizontal, so it is 90° − 30° = 60° from straight down',1),o('it is the same as the incline angle')]),
+  {type:'num', ph:'solve', prompt:'Part A: W_G = 2.00 × 1.80 × cos 60° =', sym:'W_G', unit:'J', ans:1.8, slips:[{v:2*1.8*Math.cos(Math.PI/6),msg:'θ is the angle between F_G and Δr: 60°, not 30°.'},{v:3.6,msg:'Multiply by cos 60° = 0.5.'}]},
+  bl('solve','Parts B and C (if asked).',['Normal (θ = 90°): W_n = {} J','Tension (θ = 180°): W_T = 1.00 × 1.80 × (−1) = {} J'],[nb(0),nb(-1.8)]),
+  pr('check','W_G + W_n + W_T = 0. What does that mean?',[o('The box moves at constant speed',1),o('The box speeds up')],[o('W_net = ΔK = 0',1),o('the forces do not do any work')])
+ ]})},
+/* ---------- LEVEL 26: SPRINGS, FORCE GRAPHS, AND THERMAL ENERGY ---------- */
+{id:'26a', lv:26, title:'Work from a Force-vs-Position Graph', make:()=>({
+ text:`The figure is the [[force-versus-position graph|work = AREA under the F_x–x curve]] for a particle moving along the x-axis. The force [[rises from 0 to 4 N between 0 and 1 m|triangle]], [[stays at 4 N from 1 to 2 m|rectangle]], and [[falls back to 0 between 2 and 3 m|triangle]]. Determine the work done on the particle during the intervals 0–1 m, 1–2 m, and 2–3 m.`,
+ fig: figFt({pts:[[0,0],[1,4],[2,4],[3,0],[3.6,-2.4]], xmax:4, ymin:-4, ymax:4.5, yt:[[4,'4'],[2,'2'],[-2,'−2'],[-4,'−4']], xt:[1,2,3], xl:'x (m)', yl:'F_x (N)'}),
+ steps:[
+  {type:'clue', ph:'info', prompt:'Collect the clues.'},
+  {type:'mcq', ph:'law', prompt:'Why is the work the AREA under the graph?', opts:[o('W = F Δx for each small slice; adding the slices adds up the area',1,'That is the integral W = ∫F dx.'),o('Because work is force times time',0,'That is impulse.'),o('Because the slope is the work',0,'The slope of F–x is not work.')]},
+  bl('solve','Area of each piece (N × m = J).',['0–1 m: triangle ½ × 1 × 4 = {} J','1–2 m: rectangle 1 × 4 = {} J','2–3 m: triangle ½ × 1 × 4 = {} J'],[nb(2),nb(4),nb(2)]),
+  {type:'num', ph:'solve', prompt:'Part A: W from 0 to 1 m', sym:'W₀₋₁', unit:'J', ans:2, slips:[{v:4,msg:'It is a TRIANGLE: take half of 1 × 4.'}]},
+  {type:'num', ph:'solve', prompt:'Part B: W from 1 to 2 m', sym:'W₁₋₂', unit:'J', ans:4},
+  {type:'num', ph:'solve', prompt:'Part C: W from 2 to 3 m', sym:'W₂₋₃', unit:'J', ans:2, slips:[{v:-2,msg:'F_x is still positive (above the axis) from 2 to 3 m.'}]},
+  pr('check','After x = 3 m the line goes below the axis. Work there is…',[o('negative',1),o('positive')],[o('area BELOW the axis counts as negative work',1),o('area is always positive')])
+ ]})},
+{id:'26b', lv:26, title:'Spring Hanging from the Ceiling', make:()=>({
+ text:`An [[11 cm-long|natural length L₀ = 0.11 m]] spring is attached to the ceiling. When a [[2.3 kg|m = 2.3 kg]] mass is hung from it, the spring [[stretches to a length of 14 cm|L = 0.14 m]]. Find the spring constant k, then the length when a [[3.0 kg|m′ = 3.0 kg]] mass hangs from it.`,
+ fig: svg(220,200, `<rect x="40" y="6" width="140" height="8" fill="#b9c4c9"/><polyline points="110,14 110,24 96,32 124,44 96,56 124,68 96,80 124,92 110,100 110,110" fill="none" stroke="#555" stroke-width="2"/><rect x="88" y="110" width="44" height="34" fill="#f4dcd2" stroke="#555"/>` + tx(96,132,'2.3 kg','font-size="11"') + `<line x1="160" y1="14" x2="160" y2="110" stroke="#333" marker-end="url(#arK)" marker-start="url(#arK)"/>` + tx(166,66,'14 cm','font-size="11"') + tx(20,190,'unstretched: 11 cm','font-size="11" fill="#555"')),
+ steps:[
+  {type:'clue', ph:'info', prompt:'Collect the clues. A length is not the same thing as a stretch!'},
+  {type:'fbd', ph:'fbd', prompt:'Click each force that acts ON the hanging mass (at rest).', forces:[
+   {l:'Weight mg (down)', a:-90, ok:1, why:'Gravity.'},
+   {l:'Spring force kΔy (up)', a:90, ok:1, why:'The stretched spring pulls up.'},
+   {l:'Ceiling pushing on the mass', a:90, ok:0, why:'The ceiling touches the spring, not the mass.'}
+  ], explain:'At rest: spring force = weight.'},
+  bl('law','Balance: k Δy = m g, where Δy is the STRETCH.',['Δy = 14 − 11 = {} cm = {} m'],[nb(3),nb(0.03)]),
+  {type:'num', ph:'solve', prompt:'Part A: k = (2.3 × 9.8) / 0.03 =', sym:'k', unit:'N/m', ans:2.3*9.8/0.03, slips:[{v:2.3*9.8/0.14,msg:'Use the STRETCH (0.03 m), not the total length.'},{v:2.3*9.8/3,msg:'Convert 3 cm to 0.03 m.'}]},
+  bl('solve','Part B: new stretch with 3.0 kg.',['Δy′ = (3.0 × 9.8) / 751 = {} m = {} cm'],[nb(3*0.03/2.3),nb(300*0.03/2.3)]),
+  {type:'num', ph:'solve', prompt:'Part B: length of the spring (cm)', sym:'y′', unit:'cm', ans:11+300*0.03/2.3, slips:[{v:300*0.03/2.3,msg:'That is the stretch. Add the natural length of 11 cm.'},{v:14+300*0.03/2.3,msg:'Add the stretch to the UNSTRETCHED length (11 cm), not to 14 cm.'}]},
+  pr('check','Shortcut check: the stretch scales with the mass. 3.9 cm / 3.0 cm ≈ 3.0 kg / 2.3 kg?',[o('Yes, both are about 1.30',1),o('No')],[o('Hooke\'s law: stretch ∝ force',1),o('springs stretch the same for any mass')])
+ ]})},
+{id:'26c', lv:26, title:'Concept: Which Spring Interval Needs the Most Energy?', make:()=>({
+ text:`A spring with [[spring constant k|F = kx]] is stretched from [[x = 0 to x = 3d|three equal intervals of width d]], where [[x = 0 is the equilibrium position|the spring is relaxed at x = 0]]. During which interval is the largest amount of energy required to stretch the spring?`,
+ fig: svg(300,110, `<rect x="10" y="20" width="8" height="60" fill="#b9c4c9"/><polyline points="18,50 40,50 50,38 62,62 74,38 86,62 98,38 110,62 122,38 134,62 146,38 158,62 170,50 230,50" fill="none" stroke="#c9a45a" stroke-width="2"/>` + [0,1,2,3].map(k=>`<line x1="${60+k*60}" y1="80" x2="${60+k*60}" y2="88" stroke="#333"/>`+tx(48+k*60,102,['x=0','x=d','x=2d','x=3d'][k],'font-size="11"')).join('') + `<line x1="10" y1="80" x2="290" y2="80" stroke="#555"/>`),
+ steps:[
+  {type:'clue', ph:'info', prompt:'Collect the clues.'},
+  {type:'mcq', ph:'law', prompt:'Energy stored in a spring stretched by x:', opts:[o('U = ½ k x²',1,'It grows with the SQUARE of the stretch.'),o('U = k x',0,'kx is the FORCE, not the energy.'),o('U = ½ k x',0,'The stretch must be squared.')]},
+  bl('solve','Energy at each position (in units of kd²).',['U(d) = {}','U(2d) = {}','U(3d) = {}'],[nb(0.5),nb(2),nb(4.5)]),
+  bl('solve','Energy needed for each interval = the change in U.',['0 → d: {}','d → 2d: {}','2d → 3d: {}'],[nb(0.5),nb(1.5),nb(2.5)]),
+  pr('solve','Your answer:',[o('From x = 2d to x = 3d',1),o('From x = 0 to x = d'),o('The same in all three intervals')],[o('the spring force gets bigger as it stretches, so the same distance d takes more work (more area under F = kx)',1),o('equal distances always need equal energy'),o('the first stretch is the hardest')]),
+  pr('check','Picture it on an F–x graph (a straight line through 0). The work in each interval is…',[o('the area of a strip, and the strips get taller',1),o('the slope of the line')],[o('areas ½, 3/2, 5/2 (×kd²) grow like 1 : 3 : 5',1),o('the slope is k, the same everywhere')])
+ ]})},
+{id:'26d', lv:26, title:'Taptap Truck Springs', make:()=>({
+ text:`In Haiti, [[taptaps|small pickup trucks used as buses]] carry many passengers on springs that can be [[treated as one spring|one effective k]]. A [[64 kg|m = 64 kg]] driver gets into an [[empty taptap|equilibrium = empty truck]], and the springs [[compress 1.5×10⁻² m|Δx = 0.015 m]]. What is the effective spring constant? (Two significant figures.)`,
+ fig: svg(280,140, `<rect x="40" y="40" width="200" height="40" fill="#e5e5e5" stroke="#555"/><circle cx="80" cy="100" r="16" fill="#555"/><circle cx="200" cy="100" r="16" fill="#555"/><polyline points="140,80 140,84 132,88 148,92 132,96 148,100 140,104" fill="none" stroke="#c9a45a" stroke-width="2"/>` + `<rect x="190" y="14" width="22" height="26" fill="#f3e36a" stroke="#555"/>` + tx(186,10,'64 kg','font-size="11"') + ar(250,30,250,60,'B',2) + tx(254,50,'1.5 cm','font-size="11"')),
+ steps:[
+  {type:'clue', ph:'info', prompt:'Collect the clues. Hooke\'s law: F = k x.'},
+  {type:'mcq', ph:'law', prompt:'What force compresses the springs by the extra 1.5 cm?', opts:[o('The driver\'s weight, mg',1,'The empty truck is already the equilibrium.'),o('The weight of the truck plus the driver',0,'The problem sets the empty-truck length as the equilibrium.'),o('The driver\'s mass, 64',0,'Force must be in newtons: multiply by g.')]},
+  bl('law','Hooke\'s law.',['k = m g / Δx = (64 × 9.8) / {}'],[nb(0.015)]),
+  {type:'num', ph:'solve', prompt:'Effective spring constant:', sym:'k', unit:'N/m', ans:64*9.8/0.015, slips:[{v:64/0.015,msg:'Use the weight, mg, not the mass.'}]},
+  pr('check','k ≈ 4.2×10⁴ N/m is huge compared with a lab spring (≈ 100 N/m). Reasonable?',[o('Yes',1),o('No')],[o('truck springs must hold tons with only a few cm of compression',1),o('all springs have about the same k')])
+ ]})},
+{id:'26e', lv:26, title:'Skidding Car Heats the Road', make:()=>({
+ text:`A [[2200 kg|m = 2200 kg]] car traveling at [[24 m/s|v_i = 24 m/s]] slams on the brakes and [[skids to a halt|v_f = 0]]. What is the increase in thermal energy of the tires and the road? Can you find the increase for just the tires?`,
+ fig: svg(280,110, `<line x1="10" y1="90" x2="270" y2="90" stroke="#555"/><line x1="40" y1="88" x2="170" y2="88" stroke="#333" stroke-width="3" stroke-dasharray="6 3"/><rect x="170" y="50" width="70" height="30" fill="#a9c9c9" stroke="#555"/><circle cx="185" cy="84" r="7" fill="#555"/><circle cx="225" cy="84" r="7" fill="#555"/>` + tx(60,80,'skid marks (hot!)','font-size="11"') + tx(176,44,'v: 24 → 0','font-size="11"')),
+ steps:[
+  {type:'clue', ph:'info', prompt:'Collect the clues.'},
+  {type:'mcq', ph:'law', prompt:'Where does the car\'s kinetic energy go?', opts:[o('Into thermal energy of the tires and road (friction)',1,'Energy is conserved: ΔK + ΔE_th = 0.'),o('It disappears',0,'Energy is never destroyed.'),o('Into potential energy',0,'The road is level.')]},
+  bl('law','Energy conservation.',['ΔE_th = −ΔK = ½ m v_i² − 0','= ½ × 2200 × {}²'],[nb(24)]),
+  {type:'num', ph:'solve', prompt:'Part A: increase in thermal energy', sym:'ΔE_th', unit:'J', ans:0.5*2200*24*24, slips:[{v:2200*24*24,msg:'Remember the ½.'},{v:0.5*2200*24,msg:'Square the speed.'}]},
+  pr('solve','Part B: can you find the increase for just the tires?',[o('No',1),o('Yes')],[o('energy conservation gives only the TOTAL; how it splits between tires and road depends on the materials',1),o('the tires always get exactly half')]),
+  pr('check','6.3×10⁵ J is a lot. Reasonable?',[o('Yes',1),o('No')],[o('a fast, heavy car has a big ½mv², which is why brakes and skid marks get hot',1),o('cars have almost no kinetic energy')])
+ ]})},
 {id:'23a', lv:23, title:'How to Read the Velocity Graphs', make:()=>({
  text:`In the lab, motion detectors record each cart's velocity. The <b>red</b> curve is cart 1 (Velocity 1) and the <b>blue</b> curve is cart 2 (Velocity 2). [[Positive velocity|moving AWAY from the detector side you defined as +|hidden]] and [[negative velocity|moving the other way|hidden]] tell you the direction. You select a short, flat stretch with the bracket tool and read the [[mean|average of the selected samples|hidden]] in the statistics box.`,
  fig: labImg(1,'Activity 2: red = cart 1, blue = cart 2'),
@@ -2634,7 +2789,7 @@ function renderMission(){
     <div class="tracker" id="tracker"></div>
     <div class="card" id="step"></div>
     <div class="small" id="stepnav" style="margin:-8px 4px 14px"></div>
-    <div class="card checklist"><h4> Physicist's Checklist</h4><ol id="cl">${PH.map(p=>`<li data-p="${p[0]}"><div>${phName(p[0],m.lv)}<small>${(p[0]==='law'&&MOM(m.lv))?'Momentum is conserved when only internal forces act; impulse J = Δp when an outside force acts':(p[0]==='link'&&MOM(m.lv))?'Stages: the output of one stage (a speed) is the input of the next':p[2]}</small></div></li>`).join('')}</ol></div>
+    <div class="card checklist"><h4> Physicist's Checklist</h4><ol id="cl">${PH.map(p=>`<li data-p="${p[0]}"><div>${phName(p[0],m.lv)}<small>${(p[0]==='law'&&WK(m.lv))?'Only the part of a force ALONG the displacement does work; W_net = ΔK':(p[0]==='law'&&MOM(m.lv))?'Momentum is conserved when only internal forces act; impulse J = Δp when an outside force acts':(p[0]==='link'&&MOM(m.lv))?'Stages: the output of one stage (a speed) is the input of the next':p[2]}</small></div></li>`).join('')}</ol></div>
    </div></div>`;
   initNotes(); renderStep();
 }
