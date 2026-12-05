@@ -685,7 +685,7 @@ const MS = [
  fig: figAtwood('m₁ = ?','100 kg','1 m'),
  steps:[
   {type:'clue', ph:'info', prompt:'Hunt the clues in the text. Two of them are hidden in words, not numbers.', explain:`"Released from rest" means <span class="m">v₀ = 0</span>. "Massless and frictionless pulley" means the pulley only redirects the rope, so the <b>tension is the same on both sides</b>.`},
-  {type:'mcq', ph:'info', prompt:'You will need the distance the block falls. Where is it?', opts:[o('In the figure: 1 m',1,'Always read the figure! Mastering Physics often puts data only in the picture.'),o("It isn't given, so the problem can't be solved",0,'Look again at the figure.'),o('Use g × t',0,'g × t is a speed, not a distance.')], add:['Δy = 1 m']},
+  {type:'mcq', ph:'info', prompt:'You will need the distance the block falls. Where is it?', opts:[o('In the figure: 1 m',1,'Always read the figure! Physics problems often put data only in the picture.'),o("It isn't given, so the problem can't be solved",0,'Look again at the figure.'),o('Use g × t',0,'g × t is a speed, not a distance.')], add:['Δy = 1 m']},
   {type:'mcq', ph:'unknown', prompt:'What is the unknown?', opts:[o('m₁, the mass of the left block',1,'Yes. You will probably need a and T along the way, but m₁ is the target.'),o('The tension T',0,"You may need T along the way, but it isn't what's asked."),o('The time',0,'The time is given: 5.2 s.')], add:['m₁ = ?'], u:true}
  ]})},
 {id:'1d', lv:1, title:'Three Blocks on a Track', make:()=>({
@@ -1209,7 +1209,7 @@ const MS = [
  text:`In the Bohr model of the hydrogen atom, an electron (mass [[m = 9.1 × 10⁻³¹ kg|m = 9.1e-31 kg]]) [[orbits|uniform circular motion|hidden]] a proton at a distance of [[5.3 × 10⁻¹¹ m|r = 5.3e-11 m]]. The proton pulls on the electron with an electric force of [[8.2 × 10⁻⁸ N|F = 8.2e-8 N]]. How many revolutions per second does the electron make?`,
  fig: figOrbit('proton','electron',''),
  steps:[
-  {type:'clue', ph:'info', prompt:'Collect the clues.', explain:'Type powers of ten with the letter e: 9.1 × 10⁻³¹ is typed 9.1e-31.'},
+  {type:'clue', ph:'info', prompt:'Collect the clues.', explain:''},
   {type:'mcq', ph:'unknown', prompt:'The answer is asked in rev/s. Which quantity is that?', opts:[o('The frequency f = ω / 2π',1,'One revolution is 2π radians.'),o('The angular velocity ω',0,'ω is in rad/s. You will find it first, then convert.'),o('The period T',0,'The period is seconds per revolution, the inverse of what is asked.')], add:['f = ?'], u:true},
   {type:'mcq', ph:'law', prompt:'Which force is the net force toward the centre?', opts:[o('The electric pull of the proton',1,'It is the only force that matters here.'),o("The electron's weight mg",0,'mg is about 9e-30 N, unimaginably smaller than 8.2e-8 N.'),o('A tension',0,'There is no string.')]},
   {type:'mcq', ph:'law', prompt:'No speed is given, and you want revolutions. Which form of ΣF = ma is best?', opts:[o('F = m ω² r',1,'It contains ω directly.'),o('F = m v² / r',0,'Correct, but you would then need an extra step from v to ω.'),o('F = mg',0,'Gravity is not the force here.')]},
@@ -1480,7 +1480,7 @@ const MS = [
   pr('sign','Right after leaving the chute, the ball\'s acceleration is…',[o('g, straight down',1),o('2g, toward the centre of the chute'),o('zero')],[o('the chute no longer touches it, so gravity is the only force',1),o('it keeps the centripetal acceleration it had'),o('it was moving horizontally, so nothing pulls it')]),
   bl('solve','Stage 2: time to fall 2R from rest vertically.',['2R = ½ g t²','t² = {} R / g'],[nb(4)]),
   bl('solve','Horizontal distance.',['D = v t, so D² = v² t² = (2gR) × (4R/g) = {} R²','D = √{} × R = {} R'],[nb(8),nb(8),nb(2.828)]),
-  {type:'num', ph:'solve', prompt:'Enter D as a multiple of R (the number in front of R).', sym:'D / R', unit:'', ans:2*Math.SQRT2, slips:[{v:2,msg:'That would be a fall of only R. The drop is 2R.'},{v:Math.sqrt(2)*2*2,msg:'Check: D² = 8R², so D = √8 R.'}], explain:'D = 2√2 R ≈ 2.83 R. Type 2*sqrt(2)*R in Mastering.'},
+  {type:'num', ph:'solve', prompt:'Enter D as a multiple of R (the number in front of R).', sym:'D / R', unit:'', ans:2*Math.SQRT2, slips:[{v:2,msg:'That would be a fall of only R. The drop is 2R.'},{v:Math.sqrt(2)*2*2,msg:'Check: D² = 8R², so D = √8 R.'}], explain:'D = 2√2 R ≈ 2.83 R.'},
   pr('check','Notice that g cancelled out. On the moon the ball would land…',[o('at the same distance',1),o('farther away'),o('closer')],[o('with a_r = 2g fixed, a weaker g means a slower launch AND a slower fall, and the two effects cancel',1),o('weaker gravity always means a longer flight'),o('weaker gravity means a shorter flight')])
  ]})},
 {id:'17b', lv:17, title:'Cylinder on a Turntable', rnd:true, make:()=>{ const mu=R(0.06,0.12,0.01), r=R(0.1,0.25,0.05), v=Math.sqrt(mu*9.8*r); return {
@@ -1725,7 +1725,7 @@ const MS = [
   {type:'mcq', ph:'system', prompt:'How should you organise this problem?', opts:[o('Two collisions, one after the other, each conserving momentum',1,'Or one step: total momentum never changes.'),o('Use energy conservation',0,'Coupling is perfectly inelastic: kinetic energy is lost.'),o('Use Newton\'s 2nd law with the coupling forces',0,'You do not know those forces.')]},
   bl('solve','Collision 1.',['Before:  3m v₀ + m (2v₀) = {} m v₀','After:  4m v₄','v₄ = {} v₀'],[nb(5),nb(1.25)]),
   bl('solve','Collision 2.',['Before:  4m × v₄ = {} m v₀','After:  5m v₅','v₅ = {} v₀'],[nb(5),nb(1)]),
-  {type:'num', ph:'solve', prompt:'v₅ as a multiple of v₀ (the number in front of v₀):', sym:'v₅ / v₀', unit:'', ans:1, explain:'v₅ = v₀. Type v_0 in Mastering.'},
+  {type:'num', ph:'solve', prompt:'v₅ as a multiple of v₀ (the number in front of v₀):', sym:'v₅ / v₀', unit:'', ans:1, explain:'v₅ = v₀.'},
   pr('check','Shortcut: why can you skip the middle step?',[o('The total momentum, 5m v₀, never changes',1),o('The middle step is always zero'),o('Each car keeps its own momentum')],[o('only internal coupling forces act between the cars',1,'Final: 5m v₅ = 5m v₀.'),o('the fifth car was at rest'),o('identical cars always share speeds equally')])
  ]})},
 {id:'20e', lv:20, title:'Packages on the Chute', make:()=>({
@@ -1985,7 +1985,7 @@ const MS = [
   bl('sign','Components of car B\'s velocity (+x east, +y north).',['v_Bx = +v {} φ','v_By = {} v {} φ (south is negative)'],[SC('cos'),PM('−'),SC('sin')]),
   bl('solve','Total momentum.',['p_x = m v {} φ','p_y = 2mv − m v {} φ'],[SC('cos'),SC('sin')]),
   bl('solve','Speed after the collision (mass 2m).',['v_final = √(p_x² + p_y²) / (2m)','Inside the root, cos²φ + sin²φ = {}, so p_x² + p_y² = m²v²({} − 4 sin φ)'],[nb(1),nb(5)]),
-  {type:'mcq', ph:'solve', prompt:'So v_final =', opts:[o('(v/2) √(5 − 4 sin φ)',1,'Type v/2*sqrt(5-4*sin(φ)) in Mastering.'),o('v √(5 − 4 sin φ)',0,'Divide by the total mass 2m, which gives v/2 in front.'),o('(v/2) √(5 + 4 sin φ)',0,'Car B moves SOUTH, so its y-part subtracts.'),o('3v/2',0,'That treats both cars as moving the same way.')]},
+  {type:'mcq', ph:'solve', prompt:'So v_final =', opts:[o('(v/2) √(5 − 4 sin φ)',1,''),o('v √(5 − 4 sin φ)',0,'Divide by the total mass 2m, which gives v/2 in front.'),o('(v/2) √(5 + 4 sin φ)',0,'Car B moves SOUTH, so its y-part subtracts.'),o('3v/2',0,'That treats both cars as moving the same way.')]},
   {type:'num', ph:'check', prompt:'Check with numbers: φ = 30°. Then v_final / v =', sym:'v_final / v', unit:'', ans:Math.sqrt(3)/2},
   {type:'mcq', ph:'solve', prompt:'Part B: tan θ (east of north) is…', opts:[o('cos φ / (2 − sin φ)',1,'tan θ = (east part) / (north part).'),o('(2 − sin φ) / cos φ',0,'θ is measured from NORTH, so east goes on top.'),o('sin φ / 2',0,'Use the full components.')]}
  ]})},
@@ -2071,7 +2071,7 @@ const MS = [
   {type:'num', ph:'solve', prompt:'x-component: (p_fx)₁ = P_x − (p_fx)₂ = −2 − 1 =', sym:'(p_fx)₁', unit:'kg·m/s', ans:-3, slips:[{v:-1,msg:'Subtract (p_f)₂: −2 − (+1) = −3.'},{v:3,msg:'Watch the sign: P_x is −2.'}]},
   {type:'num', ph:'solve', prompt:'y-component: (p_fy)₁ = P_y − (p_fy)₂ = 4 − (−2) =', sym:'(p_fy)₁', unit:'kg·m/s', ans:6, slips:[{v:2,msg:'Subtracting a negative ADDS: 4 − (−2) = 6.'},{v:-6,msg:'Check the sign: 4 − (−2) is positive.'}]},
   pr('check','Picture check: where does (p_f)₁ = (−3, 6) point?',[o('Up and to the left',1),o('Down and to the right')],[o('particle 2 left going down-right, so particle 1 must carry the extra up-left momentum',1),o('final momenta always point down')]),
-  {type:'mcq', ph:'check', prompt:'Last check: (p_f)₁ + (p_f)₂ = (−3 + 1, 6 − 2) = ?', opts:[o('(−2, 4), the same as the total before',1,'Conserved. Type −3, 6 in Mastering.'),o('(0, 0)',0,'Add the components again: −3 + 1 and 6 + (−2).'),o('(−4, 8)',0,'Add (p_f)₂, do not double (p_f)₁.')]}
+  {type:'mcq', ph:'check', prompt:'Last check: (p_f)₁ + (p_f)₂ = (−3 + 1, 6 − 2) = ?', opts:[o('(−2, 4), the same as the total before',1,'Conserved.'),o('(0, 0)',0,'Add the components again: −3 + 1 and 6 + (−2).'),o('(−4, 8)',0,'Add (p_f)₂, do not double (p_f)₁.')]}
  ]})},
 {id:'24i', lv:24, title:'Weather Rocket Explodes', make:()=>({
  text:`A [[1500 kg|M = 1500 kg]] weather rocket [[accelerates upward at 10 m/s²|a = 10 m/s² from rest]]. It explodes [[2.0 s after liftoff|t = 2.0 s]] into two fragments, [[one twice as massive as the other|1000 kg and 500 kg]]. The lighter fragment [[traveled straight up|v_L upward]] and reached a [[maximum height of 530 m|at the top, v = 0]] above the ground. What was the velocity of the heavier fragment just after the explosion?`,
@@ -2083,7 +2083,7 @@ const MS = [
   bl('solve','Stage 2: the light piece rises from 20 m to 530 m in free fall.',['It climbs {} m','v_L = √(2 × 9.8 × 510) = {} m/s'],[nb(510),nb(99.98)]),
   bl('law','Stage 3: momentum just before = just after (+ = up).',['1500 × 20 = 500 × 99.98 + 1000 v_H','v_H = (30000 − 49990) / 1000 = {} m/s'],[nb(-19.99)]),
   {type:'num', ph:'solve', prompt:'Size (speed) of the heavier fragment\'s velocity:', sym:'|v_H|', unit:'m/s', ans:Math.abs((30000-500*Math.sqrt(2*9.8*510))/1000), slips:[{v:(30000+500*Math.sqrt(2*9.8*1060))/1000,msg:'The light piece starts at 20 m, not the ground: it climbs 510 m.'}]},
-  {type:'mcq', ph:'solve', prompt:'Answer to type in Mastering (+ = up):', opts:[o('−20 m/s',1,'The heavy piece moves DOWNWARD at about 20 m/s.'),o('+20 m/s',0,'v_H came out negative: it moves down.'),o('−10 m/s',0,'Check the momentum equation again.')]},
+  {type:'mcq', ph:'solve', prompt:'Final answer, with its sign (+ = up):', opts:[o('−20 m/s',1,'The heavy piece moves DOWNWARD at about 20 m/s.'),o('+20 m/s',0,'v_H came out negative: it moves down.'),o('−10 m/s',0,'Check the momentum equation again.')]},
   pr('check','The heavy piece moves down although the rocket moved up. Possible?',[o('Yes',1),o('No')],[o('the light piece took more upward momentum (50 000) than the whole rocket had (30 000)',1),o('heavy pieces always fall')])
  ]})},
 {id:'24j', lv:24, title:'Three Balls of Clay Collide', make:()=>({
@@ -2190,7 +2190,7 @@ const MS = [
   pr('law','Which form do you use for each part?',[o('A: A B cos α;  B: C_x D_x + C_y D_y',1),o('A: components;  B: lengths and angle')],[o('use the information you are GIVEN: an angle in A, components in B',1),o('it never matters which form you use first')]),
   bl('solve','Part A.',['A · B = 3 × 4 × cos 60° = 12 × {} = {}'],[nb(0.5),nb(6)]),
   bl('solve','Part B: multiply matching components, then add.',['C · D = (2)(3) + (4)({})','= 6 + ({}) = {}'],[nb(-1),nb(-4),nb(2)]),
-  {type:'mcq', ph:'solve', prompt:'Answers to type in Mastering:', opts:[o('A · B = 6, C · D = 2',1,'Both parts done.'),o('A · B = 10.4, C · D = 2',0,'10.4 uses sin 60°. Use cos 60° = 0.5.'),o('A · B = 6, C · D = 10',0,'D_y is −1: (4)(−1) = −4.'),o('A · B = 6, C · D = (6, −4)',0,'A dot product is a single NUMBER, not a vector.')]},
+  {type:'mcq', ph:'solve', prompt:'Final answers:', opts:[o('A · B = 6, C · D = 2',1,'Both parts done.'),o('A · B = 10.4, C · D = 2',0,'10.4 uses sin 60°. Use cos 60° = 0.5.'),o('A · B = 6, C · D = 10',0,'D_y is −1: (4)(−1) = −4.'),o('A · B = 6, C · D = (6, −4)',0,'A dot product is a single NUMBER, not a vector.')]},
   pr('check','The answer to a dot product is…',[o('a scalar (a plain number)',1),o('a vector')],[o('that is why work, W = F · Δr, has no direction',1),o('it points along the bigger vector')])
  ]})},
 {id:'25e', lv:25, title:'Air Compressor Dragged Up an Incline', make:()=>({
@@ -2213,7 +2213,7 @@ const MS = [
   pr('sign','What angle does each force make with Δr (down)?',[o('F_G: 0°;  T₁: 90° + 60° = 150°;  T₂: 90° + 45° = 135°',1),o('F_G: 0°;  T₁: 60°;  T₂: 45°')],[o('the given angles are measured from the horizontal, but θ must be measured from the DOWNWARD displacement',1),o('use the angle printed in the figure directly')]),
   bl('solve','Work by gravity.',['W_G = 2500 × 5.80 × cos 0° = {} J'],[nb(14500)]),
   bl('solve','Work by the ropes (use the vertical part of each tension).',['W₁ = −(1830 sin 60°)(5.80) = {} J','W₂ = −(1295 sin 45°)(5.80) = {} J'],[nb(-1830*Math.sin(Math.PI/3)*5.8),nb(-1295*Math.SQRT1_2*5.8)]),
-  {type:'mcq', ph:'solve', prompt:'Answer to type in Mastering (W_G, W₁, W₂ in J):', opts:[o('1.45×10⁴, −9.19×10³, −5.31×10³',1,'Gravity gives energy; both ropes take energy away.'),o('1.45×10⁴, −5.31×10³, −5.31×10³',0,'Each rope has its own angle: 1830 sin 60°, not cos 60°.'),o('1.45×10⁴, 9.19×10³, 5.31×10³',0,'The ropes pull UP while the piano goes DOWN: negative work.'),o('1.45×10⁴, −5.31×10³, −3.75×10³',0,'Use sin of the angle above the horizontal for the vertical part.')]},
+  {type:'mcq', ph:'solve', prompt:'Final answers (W_G, W₁, W₂ in J):', opts:[o('1.45×10⁴, −9.19×10³, −5.31×10³',1,'Gravity gives energy; both ropes take energy away.'),o('1.45×10⁴, −5.31×10³, −5.31×10³',0,'Each rope has its own angle: 1830 sin 60°, not cos 60°.'),o('1.45×10⁴, 9.19×10³, 5.31×10³',0,'The ropes pull UP while the piano goes DOWN: negative work.'),o('1.45×10⁴, −5.31×10³, −3.75×10³',0,'Use sin of the angle above the horizontal for the vertical part.')]},
   pr('check','Add them: W_net ≈ 0. What does that tell you?',[o('The piano is lowered at constant speed',1),o('The piano speeds up')],[o('W_net = ΔK = 0, so the kinetic energy does not change',1),o('zero net work means nothing moves')])
  ]})},
 {id:'25g', lv:25, title:'Tactics Box: Box Lowered Down a Smooth Incline', make:()=>({
@@ -2312,7 +2312,7 @@ const MS = [
   bl('solve','Solve for the spring force first.',['k Δy = m (g + a) = 55 × (9.8 + {})','k Δy = {} N'],[nb(2.5),nb(676.5)]),
   pr('check','The spring force (676.5 N) is bigger than the weight (539 N). Should it be?',[o('Yes',1),o('No')],[o('the net force must point UP to accelerate the student upward',1),o('the spring force always equals the weight')]),
   {type:'num', ph:'solve', prompt:'Compression Δy = 676.5 / 2300 =', sym:'Δy', unit:'m', ans:55*12.3/2300, slips:[{v:55*9.8/2300,msg:'That ignores the acceleration. Use m(g + a).'},{v:55*7.3/2300,msg:'Accelerating UP needs g + a, not g − a.'}]},
-  {type:'mcq', ph:'check', prompt:'Answer for Mastering:', opts:[o('Δy = 0.29 m (29 cm)',1,'Two significant figures.'),o('Δy = 0.23 m',0,'That is the compression in an elevator at rest.'),o('Δy = 676 m',0,'You stopped before dividing by k.')]}
+  {type:'mcq', ph:'check', prompt:'Final answer, rounded to 2 significant figures:', opts:[o('Δy = 0.29 m (29 cm)',1,'Two significant figures.'),o('Δy = 0.23 m',0,'That is the compression in an elevator at rest.'),o('Δy = 676 m',0,'You stopped before dividing by k.')]}
  ]})},
 {id:'27b', lv:27, title:'Spring Scale Lowers a Mass onto a Spring', make:()=>({
  pre:[['A spring scale reads tension','The scale shows how hard the string above the mass pulls up.'],['Forces share the load','When the lower spring starts pushing up, the scale has to hold LESS. The scale and the spring together hold up the weight.'],['Hooke\'s law, F = kx','The lower spring\'s force grows with its compression.'],['"Slowly lowered" means a = 0','Forces balance at every moment.']],
@@ -2332,7 +2332,7 @@ const MS = [
   {type:'num', ph:'solve', prompt:'Part B: k = 44.74 / 0.022 =', sym:'k', unit:'N/m', ans:(6.3*9.8-17)/0.022, slips:[{v:17/0.022,msg:'17 N is the SCALE force. The lower spring holds the rest: mg − 17.'},{v:(6.3*9.8-17)/2.2,msg:'Convert 2.2 cm to 0.022 m.'}]},
   pr('law','Part C: the scale reads zero when…',[o('the lower spring holds the ENTIRE weight: k x = mg',1),o('the mass touches the ground')],[o('set T = 0 in T + kx = mg',1),o('the scale breaks')]),
   {type:'num', ph:'solve', prompt:'Part C: x = mg / k = 61.74 / 2034 =', sym:'x', unit:'m', ans:(6.3*9.8)/((6.3*9.8-17)/0.022), slips:[{v:17/((6.3*9.8-17)/0.022),msg:'Use the FULL weight, mg = 61.7 N.'}]},
-  {type:'mcq', ph:'check', prompt:'Answers for Mastering:', opts:[o('A: 62 N;  B: 2.0×10³ N/m;  C: 0.030 m (3.0 cm)',1,'The scale reading drops steadily from 62 N to 0 as the spring is squeezed.'),o('A: 6.3 N;  B: 770 N/m;  C: 0.08 m',0,'Force = mg, and the spring holds mg − T.'),o('A: 62 N;  B: 770 N/m;  C: 0.08 m',0,'In B, the spring holds 61.7 − 17 = 44.7 N, not 17 N.')]}
+  {type:'mcq', ph:'check', prompt:'Final answers:', opts:[o('A: 62 N;  B: 2.0×10³ N/m;  C: 0.030 m (3.0 cm)',1,'The scale reading drops steadily from 62 N to 0 as the spring is squeezed.'),o('A: 6.3 N;  B: 770 N/m;  C: 0.08 m',0,'Force = mg, and the spring holds mg − T.'),o('A: 62 N;  B: 770 N/m;  C: 0.08 m',0,'In B, the spring holds 61.7 − 17 = 44.7 N, not 17 N.')]}
  ]})},
 {id:'27c', lv:27, title:'Work Done BY a Spring (Work Integral)', make:()=>({
  pre:[['Work for a CHANGING force','When the force changes with position, W = F Δx no longer works. Add up tiny pieces instead: W = ∫F dx, which is the area under the F–x graph.'],['The spring force always points back toward equilibrium','F_sp = −k x. The minus sign means it opposes the displacement.'],['Basic integral','∫x dx = ½x²']],
@@ -2345,7 +2345,7 @@ const MS = [
   bl('law','So the spring force is…',['F_sp(x) = {} k x'],[PM('−')]),
   {type:'mcq', ph:'law', prompt:'Why can\'t you just use W = F × L?', opts:[o('The force grows from 0 to kL, so it is not constant',1,'For a changing force, add up the slices: W = ∫F dx.'),o('Because springs do no work',0,'They do, and that is how they store energy.'),o('Because L is too small',0,'Size is not the issue. The force changes along the way.')], fm:{f:'W = ∫ F(x) dx  (from x_i to x_f)', d:'The work integral: chop the motion into tiny steps dx, multiply each by the force there, and add them up. It equals the AREA under the F–x graph.'}},
   bl('solve','Set up the integral.',['W = ∫₀ᴸ (−k x) dx = −k [ {} ]₀ᴸ'],[sl('x²/2',['x','x²','2x'])]),
-  {type:'mcq', ph:'solve', prompt:'Evaluate it. W_spring =', opts:[o('−½ k L²',1,'Type -k*L^2/2 in Mastering.'),o('+½ k L²',0,'That is the work done BY YOUR HAND. The spring pushes against the motion, so its work is negative.'),o('−k L²',0,'Remember the ½ from ∫x dx = x²/2.'),o('−k L',0,'Integrate x, not 1.')]},
+  {type:'mcq', ph:'solve', prompt:'Evaluate it. W_spring =', opts:[o('−½ k L²',1,''),o('+½ k L²',0,'That is the work done BY YOUR HAND. The spring pushes against the motion, so its work is negative.'),o('−k L²',0,'Remember the ½ from ∫x dx = x²/2.'),o('−k L',0,'Integrate x, not 1.')]},
   pr('check','Check with a graph: F_sp versus x is a straight line from 0 down to −kL. The area is a triangle:',[o('½ × L × (−kL) = −½kL², the same answer',1),o('L × kL')],[o('a triangle\'s area is ½ base × height',1),o('rectangles only')])
  ]})},
 {id:'27d', lv:27, title:'Two Springs and Two Masses Hanging from the Ceiling', make:()=>({
@@ -2363,7 +2363,7 @@ const MS = [
   pr('system','Now take m₁ + spring 2 + m₂ as ONE system. What does spring 1 hold?',[o('(m₁ + m₂) g',1),o('m₁ g only')],[o('spring 1 holds up everything below it',1),o('each spring only holds the mass right next to it')]),
   bl('solve','Stretch of spring 1.',['Δ₁ = {}'],[sl('(m₁+m₂)g/k₁',['m₁g/k₁','m₂g/k₁','(m₁+m₂)g/k₂'])]),
   bl('link','Add the pieces from the ceiling down to m₂.',['L = (L₁ + Δ₁) + ({} + Δ₂)'],[sl('L₂',['L₁','0'])]),
-  {type:'mcq', ph:'solve', prompt:'So the distance from the ceiling to m₂ is…', opts:[o('L₁ + L₂ + (m₁+m₂)g/k₁ + m₂g/k₂',1,'Type L_1+L_2+(m_1+m_2)*g/k_1+m_2*g/k_2.'),o('L₁ + L₂ + m₁g/k₁ + m₂g/k₂',0,'Spring 1 holds BOTH masses.'),o('L₁ + L₂',0,'The springs stretch under the weights.'),o('(m₁+m₂)g/k₁ + m₂g/k₂',0,'Add the natural lengths too.')]},
+  {type:'mcq', ph:'solve', prompt:'So the distance from the ceiling to m₂ is…', opts:[o('L₁ + L₂ + (m₁+m₂)g/k₁ + m₂g/k₂',1,''),o('L₁ + L₂ + m₁g/k₁ + m₂g/k₂',0,'Spring 1 holds BOTH masses.'),o('L₁ + L₂',0,'The springs stretch under the weights.'),o('(m₁+m₂)g/k₁ + m₂g/k₂',0,'Add the natural lengths too.')]},
   pr('check','Check: if m₂ = 0, the answer becomes L₁ + L₂ + m₁g/k₁. Sensible?',[o('Yes',1),o('No')],[o('with nothing at the bottom, spring 2 is not stretched and spring 1 holds only m₁',1),o('the answer should not change')])
  ]})},
 {id:'27e', lv:27, title:'Springs in Parallel', make:()=>({
@@ -2389,7 +2389,7 @@ const MS = [
   bl('solve','Stretch of each spring.',['x₁ = F / {}','x₂ = F / {}'],[sl('k₁',['k₂','F']),sl('k₂',['k₁','F'])]),
   bl('link','Total stretch.',['x = x₁ + x₂ = F ( 1/k₁ + {} )'],[sl('1/k₂',['k₂','1/k₁'])]),
   {type:'mcq', ph:'law', prompt:'Use F = k x for the single equivalent spring: 1/k =', opts:[o('1/k₁ + 1/k₂',1,'The reciprocals add for series.'),o('k₁ + k₂',0,'That is PARALLEL.'),o('1/(k₁ + k₂)',0,'Add the reciprocals, not the constants.')], fm:{f:'1/k_series = 1/k₁ + 1/k₂ + …', d:'Springs end to end (same force) add their STRETCHES, so the reciprocals of k add. The chain is softer than either spring.'}},
-  {type:'mcq', ph:'solve', prompt:'Solve for k (type this in Mastering):', opts:[o('k = k₁k₂ / (k₁ + k₂)',1,'Type k_1*k_2/(k_1+k_2).'),o('k = k₁ + k₂',0,'That is parallel.'),o('k = (k₁ + k₂)/(k₁k₂)',0,'That is 1/k. Flip it.')]},
+  {type:'mcq', ph:'solve', prompt:'Solve for k:', opts:[o('k = k₁k₂ / (k₁ + k₂)',1,''),o('k = k₁ + k₂',0,'That is parallel.'),o('k = (k₁ + k₂)/(k₁k₂)',0,'That is 1/k. Flip it.')]},
   bl('check','Check with numbers: k₁ = k₂ = 100 N/m.',['k = (100 × 100)/(100 + 100) = {} N/m'],[nb(50)]),
   pr('check','Two identical springs in series have HALF the stiffness. Why?',[o('Each stretches by the same amount, so the total stretch doubles for the same force',1),o('Half the force goes to each')],[o('k = F/x and x doubled',1),o('the force splits between the springs')])
  ]})},
@@ -2432,7 +2432,7 @@ const MS = [
   {type:'clue', ph:'info', prompt:'Collect the clues.'},
   pr('law','At constant speed, how hard does the cable pull?',[o('T = mg',1),o('T > mg')],[o('a = 0 means the forces balance',1),o('it needs extra force to keep moving')]),
   bl('solve','Part A: work done by the motor (force and displacement both up).',['W = T h = m g h = 1700 × 9.8 × 130 = {} J'],[nb(1700*9.8*130)]),
-  {type:'mcq', ph:'solve', prompt:'Part A in Mastering form:', opts:[o('2.2×10⁶ J',1,'About 2.2 million joules.'),o('2.2×10⁵ J',0,'Check the power of ten: 1700 × 9.8 × 130 ≈ 2,170,000.'),o('221,000 J',0,'Multiply by g = 9.8.')], fm:{f:'P = W / Δt', d:'Power = how FAST work is done. Unit: watt (W) = joule per second. The same work in half the time takes twice the power.'}},
+  {type:'mcq', ph:'solve', prompt:'Part A, in scientific notation (2 significant figures):', opts:[o('2.2×10⁶ J',1,'About 2.2 million joules.'),o('2.2×10⁵ J',0,'Check the power of ten: 1700 × 9.8 × 130 ≈ 2,170,000.'),o('221,000 J',0,'Multiply by g = 9.8.')], fm:{f:'P = W / Δt', d:'Power = how FAST work is done. Unit: watt (W) = joule per second. The same work in half the time takes twice the power.'}},
   {type:'num', ph:'solve', prompt:'Part B: P = 2.166×10⁶ / 53 =', sym:'P', unit:'W', ans:1700*9.8*130/53, slips:[{v:1700*9.8*130*53,msg:'Divide by the time, do not multiply.'}]},
   pr('check','≈ 41 kW ≈ 55 horsepower. Reasonable for an elevator motor?',[o('Yes',1),o('No')],[o('similar to a small car engine, and it lifts a car-sized load 130 m in under a minute',1),o('motors are measured in joules, not watts')])
  ]})},
@@ -2464,7 +2464,7 @@ const MS = [
   pr('sign','Angle between the HORIZONTAL push and the displacement (up the slope)?',[o('θ',1),o('90° − θ')],[o('the slope rises at θ above the horizontal, and F is horizontal',1),o('forces on slopes always use 90° − θ')]),
   bl('law','Work done by F.',['W_F = F d cos θ = F (h / sin θ) cos θ = F h / {}'],[sl('tan θ',['sin θ','cos θ'])]),
   bl('law','Work–energy theorem.',['½ m v² = F h / tan θ {} m g h'],[PM('−')]),
-  {type:'mcq', ph:'solve', prompt:'Part A: v =', opts:[o('√( 2h ( F/(m tan θ) − g ) )',1,'Type sqrt(2*h*(F/(m*tan(θ))-g)).'),o('√( 2h ( F/m − g ) )',0,'F is horizontal. Only F cos θ acts along the slope, which gives a factor 1/tan θ.'),o('√( 2h ( F tan θ/m − g ) )',0,'d = h/sin θ, so W_F = Fh cos θ / sin θ = Fh / tan θ.'),o('√( 2gh )',0,'That ignores the push entirely.')]},
+  {type:'mcq', ph:'solve', prompt:'Part A: v =', opts:[o('√( 2h ( F/(m tan θ) − g ) )',1,''),o('√( 2h ( F/m − g ) )',0,'F is horizontal. Only F cos θ acts along the slope, which gives a factor 1/tan θ.'),o('√( 2h ( F tan θ/m − g ) )',0,'d = h/sin θ, so W_F = Fh cos θ / sin θ = Fh / tan θ.'),o('√( 2gh )',0,'That ignores the push entirely.')]},
   bl('solve','Part B numbers.',['F h / tan 20° = 27 × 1.7 / 0.364 = {} J','m g h = 3.3 × 9.8 × 1.7 = {} J'],[nb(27*1.7/Math.tan(Math.PI/9)),nb(3.3*9.8*1.7)]),
   {type:'num', ph:'solve', prompt:'Part B: v = √( 2 × (126.1 − 55.0) / 3.3 ) =', sym:'v', unit:'m/s', ans:Math.sqrt(2*(27*1.7/Math.tan(Math.PI/9)-3.3*9.8*1.7)/3.3), slips:[{v:Math.sqrt(2*(27*1.7/Math.sin(Math.PI/9)-3.3*9.8*1.7)/3.3),msg:'That uses the push as if it were along the slope. F is horizontal: use F cos θ.'}]},
   pr('check','Is it possible that the crate does NOT move up?',[o('Yes, if F/tan θ < mg, the square root goes negative',1),o('No, any push moves it')],[o('the horizontal push must be strong enough to beat gravity\'s pull along the slope',1),o('frictionless means it always moves')])
