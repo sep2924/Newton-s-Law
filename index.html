@@ -616,7 +616,7 @@ const SHORT = ['Info','Unknown','System','FBD','Sign','ΣF = ma','Link','Solve']
 const PHI = Object.fromEntries(PH.map((p,i)=>[p[0],i]));
 PHI.check = PHI.solve;
 const MOM = lv => lv>=18 && lv<=24;
-const WK = lv => lv>=25 && lv<=30;
+const WK = lv => lv>=25 && lv<=32;
 const phName = (ph,lv) => (ph==='law'&&WK(lv)) ? 'Write the work or energy equation (W = F Δr cos θ, K = ½mv², F = kx)' : (ph==='law'&&MOM(lv)) ? 'Write the momentum law (p before = p after, or J = Δp)' : PH[PHI[ph]][1];
 const phShort = (ph,lv) => (ph==='law'&&WK(lv)) ? 'W / E law' : (ph==='law'&&MOM(lv)) ? 'p law' : SHORT[PHI[ph]];
 
@@ -651,6 +651,8 @@ const LEVELS = [
  {n:28, name:'Energy Transfers: Friction, Heat and Power', desc:'Suitcase friction, water slide heat, elevator power, solar collector, horizontal push up a slope'},
  {n:29, name:'Potential Energy and Energy Conservation', desc:'Interaction vs external work, mountain climb, frictionless ramp, car across a valley, energy diagrams'},
  {n:30, name:'Elastic Potential Energy', desc:'Spring energy ratios, arresting cable, tendons, springs in series launching a block'},
+ {n:31, name:'Energy Diagrams, Force from U, Conservative Forces', desc:'Turning points, F = −dU/dy, path independence, equilibrium of A/x² − B/x'},
+ {n:32, name:'Energy Conservation Problems', desc:'Ski jump, spring into a truck, pendulum over a peg, box into a spring, table and pulley, bungee'},
  {n:23, name:'Lab Week 9: Impulse and Momentum', desc:'Read the velocity graphs, check J = Δp on the incline, and test conservation of momentum in three collisions'}
 ];
 
@@ -658,7 +660,7 @@ const CHAPTERS = [
  {n:7, title:"Newton's Laws: Ropes, Pulleys and Inclines", levels:[1,2,3,4,5,6,7,8,9]},
  {n:8, title:'Circular Motion and Motion in a Plane', levels:[10,11,12,13,14,15,16,17]},
  {n:9, title:'Work and Kinetic Energy', levels:[25,26,27,28]},
- {n:10, title:'Interactions and Potential Energy', levels:[29,30]},
+ {n:10, title:'Interactions and Potential Energy', levels:[29,30,31,32]},
  {n:11, title:'Impulse and Momentum', levels:[18,19,20,21,22,24]},
  {n:'11 Lab', title:'Week 9 Lab: Impulse and Momentum (your data)', levels:[23]}
 ];
@@ -2584,6 +2586,140 @@ const MS = [
   {type:'mcq', ph:'law', prompt:'Energy conservation for the launch:', opts:[o('½ k_eff x² = ½ m v₂²',1,'The spring energy becomes the block\'s kinetic energy.'),o('k_eff x = m v₂',0,'Not an energy equation.')]},
   {type:'num', ph:'solve', prompt:'v₂ = √(2 × 0.0625 / 1.0) =', sym:'v₂', unit:'m/s', ans:Math.sqrt(0.125), slips:[{v:0.25,msg:'Half the energy gives speed × 1/√2, not × 1/2.'},{v:Math.sqrt(0.5),msg:'Series springs are SOFTER (12.5 N/m), not stiffer.'}]},
   pr('check','Half the energy, but the speed is 0.35 m/s, not 0.25 m/s. Why?',[o('Speed depends on √K, so half the energy gives 1/√2 the speed',1),o('Rounding error')],[o('0.50/√2 ≈ 0.354',1),o('speed and energy are proportional')])
+ ]})},
+/* ---------- LEVEL 31: ENERGY DIAGRAMS, FORCE FROM U, CONSERVATIVE FORCES ---------- */
+{id:'31a', lv:31, title:'Turning Points on an Energy Diagram', make:()=>({
+ pre:[['Total energy line','Draw a horizontal line at E (here 12 J). The particle can only be where U ≤ E, because K can never be negative.'],['Turning points','Where the E line crosses the U curve: there K = 0, so the particle stops and turns around.'],['Speed from the gap','K = E − U, then v = √(2K/m).']],
+ text:`The figure shows the potential-energy diagram for a [[500 g|m = 0.500 kg]] particle moving along the x-axis. Its [[mechanical energy is 12 J|E = 12 J: a horizontal line on the diagram]]. From the graph: a [[steep wall at x = 1 m|U shoots up: the particle cannot pass]], U rises to [[8 J at x = 4 m|U(4) = 8 J]], drops to [[0 at x = 6 m|U(6) = 0]], then rises along a line through [[12 J at x = 8 m|U(8) = 12 J]]. Where are the turning points? What is the speed at x = 4.0 m?`,
+ fig: figFt({pts:[[1,18],[1,2],[4,8],[6,0],[8.5,15]], xmax:9.5, ymin:0, ymax:18, yt:[[4,'4'],[8,'8'],[12,'12'],[16,'16']], xt:[2,4,6,8], xl:'x (m)', yl:'U (J)', col:'#2a7ab0'}),
+ steps:[
+  {type:'clue', ph:'info', prompt:'Collect the clues from the graph and the text.'},
+  {type:'mcq', ph:'law', prompt:'What is a turning point?', opts:[o('A place where U = E, so K = 0 and the particle momentarily stops',1,'It turns around there.'),o('A place where U is smallest',0,'That is where the particle is FASTEST.'),o('A place where the slope of U is zero',0,'That is an equilibrium point.')], fm:{f:'K = E − U  (turning points where U = E)', d:'On an energy diagram, kinetic energy is the gap between the energy line and the curve. Where the gap closes, the particle stops and reverses.'}},
+  pr('solve','Left turning point: where does the 12 J line meet the curve on the left?',[o('x = 1 m, at the steep wall',1),o('x = 4 m')],[o('the wall rises far above 12 J, so the particle bounces back at x = 1 m',1),o('U = 8 J at x = 4 m, which is below 12 J, so the particle passes through')]),
+  bl('solve','Right turning point: the line from (6 m, 0) rises 12 J by…',['U = 12 J at x = {} m'],[nb(8)]),
+  {type:'mcq', ph:'solve', prompt:'Part A: turning points (ascending order):', opts:[o('1 m, 8 m',1,'The particle shuttles back and forth between these two points.'),o('4 m, 8 m',0,'At x = 4 m, U = 8 J < 12 J: it still has K = 4 J, so it does not stop.'),o('1 m, 6 m',0,'At x = 6 m, U = 0, so the particle is FASTEST there.')]},
+  bl('solve','Part B: at x = 4 m.',['K = E − U = 12 − 8 = {} J'],[nb(4)]),
+  {type:'num', ph:'solve', prompt:'v = √(2 × 4 / 0.500) =', sym:'v', unit:'m/s', ans:4, slips:[{v:Math.sqrt(8/500),msg:'Convert 500 g to 0.500 kg.'},{v:Math.sqrt(24/0.5),msg:'Use K = E − U = 4 J, not E.'}]},
+  pr('check','Where is the particle fastest?',[o('At x = 6 m, where U = 0',1),o('At x = 8 m')],[o('the lowest point on the curve leaves the biggest gap, the most K',1),o('it is fastest at a turning point')])
+ ]})},
+{id:'31b', lv:31, title:'Force from Potential Energy: U = 6y³', make:()=>({
+ pre:[['Force is the downhill slope of U','F = −dU/dy. The force pushes toward LOWER potential energy.'],['Power rule for derivatives','d(y³)/dy = 3y²']],
+ text:`A particle moving along the y-axis has [[potential energy U = 6y³ J|U in joules, y in meters]]. What is the y-component of the force on the particle at [[y = 0 m|first point]] and at [[y = 1 m|second point]]?`,
+ fig: figFt({pts:[[-1.2,-10.4],[-1,-6],[-0.6,-1.3],[-0.3,-0.16],[0,0],[0.3,0.16],[0.6,1.3],[1,6],[1.2,10.4]], xmin:-1.3, xmax:1.4, ymin:-11, ymax:11, yax:0, yt:[[6,'6'],[-6,'−6']], xt:[[1,'1'],[-1,'−1']], xl:'y (m)', yl:'U (J)'}),
+ steps:[
+  {type:'clue', ph:'info', prompt:'Collect the clues.'},
+  {type:'mcq', ph:'law', prompt:'How do you get the force from U?', opts:[o('F_y = −dU/dy',1,'The negative of the slope of U.'),o('F_y = U / y',0,'That is not how potential energy and force are related.'),o('F_y = +dU/dy',0,'Forces push DOWNHILL on the U curve, hence the minus sign.')], fm:{f:'F_y = −dU/dy', d:'The force is the negative slope of the potential-energy curve. Steep curve means strong force; the force points toward lower U.'}},
+  bl('solve','Take the derivative.',['dU/dy = 6 × 3y² = {} y²','F_y = −18 y²'],[nb(18)]),
+  {type:'num', ph:'solve', prompt:'Part A: F_y at y = 0 m', sym:'F_y', unit:'N', ans:0, slips:[{v:-18,msg:'Plug in y = 0: −18 × 0² = 0.'}]},
+  {type:'num', ph:'solve', prompt:'Part B: F_y at y = 1 m', sym:'F_y', unit:'N', ans:-18, slips:[{v:18,msg:'Keep the minus sign: F = −dU/dy.'},{v:-6,msg:'Differentiate first: d(6y³)/dy = 18y².'}]},
+  pr('check','At y = 1 m, the force is negative. Does that match the graph?',[o('Yes',1),o('No')],[o('U rises to the right there, so the force points LEFT (toward lower U)',1),o('positive U means positive force')])
+ ]})},
+{id:'31c', lv:31, title:'Is This a Conservative Force?', make:()=>({
+ pre:[['Conservative force','The work it does depends only on the start and end points, NOT on the path taken.'],['How to test it','Compare the total work along different paths with the same start and end.']],
+ text:`A force does work on a [[50 g|m = 0.050 kg (not needed)]] particle moving along straight paths in the xy-plane: [[25 J from (0,0) to (5,0)|path piece a]]; [[35 J from (0,0) to (0,5)|path piece b]]; [[−5 J from (5,0) to (5,5)|path piece c]]; [[−15 J from (0,5) to (5,5)|path piece d]]; and [[20 J from (0,0) to (5,5)|the diagonal]]. Is this a conservative force?`,
+ fig: svg(240,200, `<line x1="40" y1="170" x2="210" y2="170" stroke="#999"/><line x1="40" y1="170" x2="40" y2="20" stroke="#999"/>` + ar(40,170,190,170,'B',2) + tx(96,188,'25 J','font-size="11"') + ar(190,170,190,30,'B',2) + tx(196,104,'−5 J','font-size="11"') + ar(40,170,40,30,'G',2) + tx(4,104,'35 J','font-size="11"') + ar(40,30,190,30,'G',2) + tx(96,22,'−15 J','font-size="11"') + ar(40,170,186,34,'R',2) + tx(104,96,'20 J','font-size="11"') + tx(24,184,'(0,0)','font-size="10"') + tx(194,26,'(5,5)','font-size="10"')),
+ steps:[
+  {type:'clue', ph:'info', prompt:'Collect the clues. All three routes start at (0,0) and end at (5,5).'},
+  {type:'mcq', ph:'law', prompt:'Test for a conservative force:', opts:[o('Is the work the same along every path between the same two points?',1,'Path independence.'),o('Is the work positive?',0,'The sign does not matter.'),o('Is the particle\'s mass small?',0,'Mass has nothing to do with it.')], fm:{f:'Conservative ⇔ W depends only on the endpoints', d:'For a conservative force (like gravity or a spring), every path between two points gives the same work, so it can be stored as potential energy.'}},
+  bl('solve','Work along each route from (0,0) to (5,5) (J).',['Right, then up: 25 + (−5) = {}','Up, then right: 35 + (−15) = {}','Diagonal: {}'],[nb(20),nb(20),nb(20)]),
+  pr('solve','Is the force conservative?',[o('Yes',1),o('No')],[o('all three paths give the same 20 J',1),o('some pieces have negative work, so it cannot be conservative')]),
+  pr('check','What could you define now that would not exist for friction?',[o('A potential energy: ΔU = −W = −20 J from (0,0) to (5,5)',1),o('A friction coefficient')],[o('path independence is what lets work be stored as U',1),o('every force has a potential energy')])
+ ]})},
+{id:'31d', lv:31, title:'Equilibrium Positions of U = A/x² − B/x', make:()=>({
+ pre:[['Equilibrium','Where the net force is zero: F = −dU/dx = 0, i.e. where the U curve is flat.'],['Derivatives of powers','d(x⁻²)/dx = −2x⁻³ and d(x⁻¹)/dx = −x⁻²']],
+ text:`A particle that can move along the x-axis is part of a system with potential energy [[U(x) = A/x² − B/x|A and B are positive constants]]. Where are the particle's equilibrium positions? Express in terms of A and B.`,
+ fig: figFt({pts:[[0.55,10],[0.7,4.7],[0.85,2.0],[1,1],[1.3,-0.2],[1.6,-0.7],[2,-1],[2.6,-1.06],[3.2,-1.03],[4,-0.94]], xmin:0, xmax:4.2, ymin:-2, ymax:10, yt:[], xt:[[2,'2A/B']], xl:'x', yl:'U'}),
+ steps:[
+  {type:'clue', ph:'info', prompt:'Collect the clues.'},
+  {type:'mcq', ph:'law', prompt:'Condition for equilibrium:', opts:[o('dU/dx = 0 (the force is zero)',1,'Flat spots on the U curve.'),o('U = 0',0,'U = 0 is just a value; the force there need not be zero.'),o('x = 0',0,'U is not even defined at x = 0.')], fm:{f:'Equilibrium: F = −dU/dx = 0', d:'At equilibrium the curve is flat. A valley (minimum) is STABLE; a hilltop (maximum) is UNSTABLE.'}},
+  bl('solve','Differentiate each term.',['d(A x⁻²)/dx = {} A / x³','d(−B x⁻¹)/dx = + B / x²'],[nb(-2)]),
+  bl('solve','Set the sum to zero and multiply through by x³.',['−2A + B x = 0  →  x = {}'],[sl('2A/B',['A/B','B/2A','√(A/B)'])]),
+  {type:'mcq', ph:'solve', prompt:'Equilibrium position(s):', opts:[o('x = 2A/B (only one)',1,'There is only one flat spot for x > 0.'),o('x = A/B',0,'Watch the 2 from differentiating x⁻².'),o('x = 0 and x = 2A/B',0,'x = 0 is not allowed (U blows up there).')]},
+  pr('check','Is it stable or unstable?',[o('Stable (a valley in U)',1),o('Unstable (a hilltop)')],[o('U → +∞ near x = 0 and → 0⁻ far away, so the flat spot is a minimum',1),o('every equilibrium is unstable')])
+ ]})},
+/* ---------- LEVEL 32: ENERGY CONSERVATION PROBLEMS ---------- */
+{id:'32a', lv:32, title:'Julie\'s Ski Jump', make:()=>({
+ pre:[['Energy conservation (frictionless)','mg y_top = ½mv² + mg y_ramp: gives the launch speed.'],['Launch angle from geometry','The slope points 60° below horizontal; a 90° turn leaves her moving 30° ABOVE horizontal.'],['Projectile motion','Horizontal: x = v_x t. Vertical: y = y₀ + v_y t − ½ g t².']],
+ text:`It's a day of new, [[frictionless snow|mechanical energy conserved]]. Julie starts at the top of the [[60° slope|slope 60° below horizontal]], [[25 m high|y_top = 25 m]]. At the bottom, a circular arc carries her through a [[90° turn|direction rotates by 90°]], and she launches off a [[3.0 m-high ramp|y_launch = 3.0 m]]. How far horizontally is her touchdown point from the end of the ramp?`,
+ fig: svg(300,190, `<line x1="10" y1="175" x2="290" y2="175" stroke="#555"/><path d="M30,20 L95,135 Q115,165 140,160 L150,150" fill="none" stroke="#555" stroke-width="3"/>` + `<line x1="20" y1="20" x2="20" y2="175" stroke="#333" marker-end="url(#arK)" marker-start="url(#arK)"/>` + tx(24,100,'25 m','font-size="11"') + tx(62,170,'60°','font-size="11"') + `<line x1="150" y1="150" x2="150" y2="175" stroke="#333"/>` + tx(154,168,'3.0 m','font-size="11"') + `<path d="M150,150 Q200,90 270,175" fill="none" stroke="#2a7ab0" stroke-dasharray="5 4"/>` + tx(110,130,'90° turn','font-size="10"') + ar(150,150,180,132,'R',2) + tx(184,130,'30°','font-size="11"')),
+ steps:[
+  {type:'clue', ph:'info', prompt:'Collect the clues. Two stages: the slide, then the flight.'},
+  {type:'mcq', ph:'unknown', prompt:'Plan:', opts:[o('Energy → launch speed; geometry → launch angle; projectile motion → distance',1,'Energy alone does not give the distance; you need kinematics for the flight.'),o('Energy all the way to the landing',0,'Energy gives speeds, not horizontal distances.')]},
+  bl('solve','Stage 1: launch speed (she drops 25 − 3 = 22 m).',['v² = 2 g (22) = {}','v = {} m/s'],[nb(431.2),nb(Math.sqrt(431.2))]),
+  pr('sign','Launch direction after the 90° turn?',[o('30° above horizontal',1),o('60° above horizontal')],[o('she was moving 60° below horizontal; turning up by 90° gives −60° + 90° = +30°',1),o('it matches the slope angle')]),
+  bl('solve','Velocity components (m/s).',['v_x = 20.77 cos 30° = {}','v_y = 20.77 sin 30° = {}'],[nb(Math.sqrt(431.2)*Math.cos(Math.PI/6)),nb(Math.sqrt(431.2)*0.5)]),
+  bl('solve','Flight time: 0 = 3.0 + 10.38 t − 4.9 t² (take the positive root).',['t = {} s'],[nb((Math.sqrt(431.2)*0.5+Math.sqrt(431.2*0.25+4*4.9*3))/9.8)]),
+  {type:'num', ph:'solve', prompt:'Horizontal distance Δx = v_x t =', sym:'Δx', unit:'m', ans:Math.sqrt(431.2)*Math.cos(Math.PI/6)*(Math.sqrt(431.2)*0.5+Math.sqrt(431.2*0.25+4*4.9*3))/9.8, slips:[{v:Math.sqrt(431.2)*Math.cos(Math.PI/6)*2*Math.sqrt(431.2)*0.5/9.8,msg:'That lands at the LAUNCH height. She falls an extra 3.0 m, so use the full quadratic.'}]},
+  pr('check','Why did the mass and the arc shape not matter?',[o('Frictionless: only the height drop sets the speed',1),o('Julie is light')],[o('energy conservation compares only the start and the launch point',1),o('arcs never matter')])
+ ]})},
+{id:'32b', lv:32, title:'Spring Shoots a Package into a Truck', make:()=>({
+ pre:[['Energy chain','Spring energy ½kx² → kinetic energy + gravitational energy mgh.'],['Friction removes energy','On a rough patch, thermal energy μ_k m g d is lost.'],['"Makes it" test','The package reaches the truck only if its kinetic energy stays positive the whole way.']],
+ text:`A freight company uses a compressed spring to shoot [[1.80 kg|m = 1.80 kg]] packages up a [[1.00 m-high|h = 1.00 m]] [[frictionless ramp|no losses (Part A)]] into a truck. The [[spring constant is 312 N/m|k = 312 N/m]] and the spring is [[compressed 35.0 cm|x = 0.350 m]]. Part A: speed when it reaches the truck? Part B: a soda spill makes a [[50.0 cm-long sticky spot|d = 0.500 m with friction]]. Will the package make it? (The textbook version uses [[μ_k = 0.30|coefficient of the sticky spot]].)`,
+ fig: svg(300,150, `<line x1="10" y1="130" x2="290" y2="130" stroke="#555"/><rect x="10" y="80" width="8" height="50" fill="#b9c4c9"/>` + hspr(18,115,60,4) + `<rect x="60" y="102" width="24" height="26" fill="#f4dcd2" stroke="#555"/>` + `<path d="M90,130 Q150,130 190,70 L290,70" fill="none" stroke="#555" stroke-width="2"/>` + `<rect x="200" y="30" width="80" height="40" fill="#ddd" stroke="#555"/>` + tx(214,54,'truck','font-size="12"') + `<line x1="195" y1="70" x2="195" y2="130" stroke="#333" marker-end="url(#arK)" marker-start="url(#arK)"/>` + tx(160,100,'1.0 m','font-size="11"') + `<rect x="90" y="128" width="40" height="4" fill="#c0506a"/>` + tx(84,146,'50 cm sticky','font-size="10"')),
+ steps:[
+  {type:'clue', ph:'info', prompt:'Collect the clues.'},
+  {type:'mcq', ph:'law', prompt:'Part A energy equation:', opts:[o('½ k x² = ½ m v² + m g h',1,'Spring energy turns into motion and height.'),o('½ k x² = ½ m v²',0,'The package also rises 1.00 m.'),o('k x = m g h',0,'Mixes a force with an energy.')], fm:{f:'U_s = ½ k x²  →  K + U_g', d:'A launching spring hands its stored energy to the package as kinetic energy, part of which becomes gravitational energy as it climbs.'}},
+  bl('solve','Energies (J).',['Spring: ½ × 312 × 0.350² = {}','Climb: 1.80 × 9.8 × 1.00 = {}','Left as K: {}'],[nb(19.11),nb(17.64),nb(1.47)]),
+  {type:'num', ph:'solve', prompt:'Part A: v = √(2 × 1.47 / 1.80) =', sym:'v', unit:'m/s', ans:Math.sqrt(2*(0.5*312*0.35*0.35-1.8*9.8)/1.8), slips:[{v:Math.sqrt(312*0.35*0.35/1.8),msg:'Subtract the energy used to climb 1.00 m.'}]},
+  bl('solve','Part B: energy friction removes on the sticky spot (μ_k = 0.30).',['ΔE_th = μ_k m g d = 0.30 × 1.80 × 9.8 × 0.500 = {} J'],[nb(0.3*1.8*9.8*0.5)]),
+  pr('solve','Part B: will the package make it into the truck?',[o('No',1),o('Yes')],[o('friction would remove 2.65 J, but only 1.47 J of spare kinetic energy is available',1),o('the spot is only 50 cm long, so it cannot matter')]),
+  bl('check','General rule: it makes it only if μ_k is less than…',['μ_k < 1.47 / (1.80 × 9.8 × 0.500) = {}'],[nb(1.47/(1.8*9.8*0.5))])
+ ]})},
+{id:'32c', lv:32, title:'Pendulum Swings Over a Peg', make:()=>({
+ pre:[['Circular motion at the top','To stay on a circle of radius r at the top, gravity alone must not be too much: v² ≥ g r. At the minimum, tension = 0 and mg = mv²/r.'],['Energy conservation','Height drop from the release point to the top of the small circle gives ½mv².'],['Pendulum height','Released at angle θ, the ball is L(1 − cos θ) above the lowest point.']],
+ text:`A pendulum is formed from a small ball of [[mass m|cancels]] on a string of [[length L|pendulum length]]. A [[peg is h = L/3 above the lowest point|after the string catches, the ball circles with radius r = L/3]]. From what minimum angle θ must the pendulum be released for the ball to go over the top of the peg [[without the string going slack|tension ≥ 0 at the top]]?`,
+ fig: svg(260,230, `<rect x="90" y="6" width="100" height="8" fill="#b9c4c9"/><line x1="140" y1="14" x2="40" y2="70" stroke="#333"/><circle cx="36" cy="72" r="8" fill="#f4dcd2" stroke="#555"/><line x1="140" y1="14" x2="140" y2="170" stroke="#333"/><circle cx="140" cy="170" r="3" fill="#c98a4a"/>` + tx(108,48,'θ','font-size="13" font-style="italic"') + tx(70,36,'L','font-size="13" font-style="italic"') + tx(100,176,'peg','font-size="11"') + `<path d="M36,72 Q60,220 140,222 Q190,222 190,170 Q190,120 140,118" fill="none" stroke="#2a7ab0" stroke-dasharray="5 4"/>` + `<line x1="210" y1="170" x2="210" y2="222" stroke="#333" marker-end="url(#arK)" marker-start="url(#arK)"/>` + tx(214,200,'L/3','font-size="11"')),
+ steps:[
+  {type:'clue', ph:'info', prompt:'Collect the clues.'},
+  bl('solve','Geometry of the small circle (measure heights from the lowest point).',['Radius r = {}','Top of the small circle: y = 2r = {}'],[sl('L/3',['L','2L/3']),sl('2L/3',['L/3','L'])]),
+  {type:'fbd', ph:'fbd', prompt:'At the TOP of the small circle, click the forces on the ball.', forces:[
+   {l:'Weight mg (down, toward the peg)', a:-90, ok:1, why:'Gravity.'},
+   {l:'Tension T (down, toward the peg)', a:-90, ok:1, why:'The string pulls toward the peg (zero at the minimum speed).'},
+   {l:'Centripetal force (separate force)', a:-90, ok:0, why:'"Centripetal" is the NET inward force, not an extra force.'}
+  ], explain:'Both forces point toward the center at the top.', fm:{f:'At the top, minimum speed: m g = m v²/r  →  v² = g r', d:'With the string just about to go slack (T = 0), gravity alone supplies the centripetal force.'}},
+  bl('law','Minimum speed squared at the top.',['v_top² = g r = g ({})'],[sl('L/3',['L','2L/3'])]),
+  bl('law','Energy: release height L(1 − cos θ) down to height 2L/3.',['g L(1 − cos θ) = ½ v_top² + g (2L/3) = g L/6 + g({})'],[sl('2L/3',['L/3','L'])]),
+  bl('solve','Simplify (divide by gL).',['1 − cos θ = 1/6 + 2/3 = {}','cos θ = {}'],[sl('5/6',['1/2','2/3']),sl('1/6',['5/6','1/3'])]),
+  {type:'num', ph:'solve', prompt:'θ = cos⁻¹(1/6) =', sym:'θ', unit:'°', ans:Math.acos(1/6)*180/Math.PI, slips:[{v:Math.acos(1/3)*180/Math.PI,msg:'Include the minimum speed at the top (the extra L/6).'}]},
+  pr('check','≈ 80°: almost horizontal. Reasonable?',[o('Yes',1),o('No')],[o('the ball must climb 2L/3 AND still be moving fast enough at the top',1),o('any small swing would loop the peg')])
+ ]})},
+{id:'32d', lv:32, title:'Box Slides Down a Ramp into a Spring', make:()=>({
+ pre:[['Energy along an incline','Moving a distance s down a slope of angle θ drops the height by s sin θ.'],['Maximum compression','The box momentarily stops: all gravitational energy lost goes into the spring.'],['Maximum speed','The box speeds up until the spring force balances gravity along the slope: kx = mg sin θ.']],
+ text:`A [[26 kg|m = 26 kg]] box slides [[4.0 m|distance to the spring]] down the [[frictionless|energy conserved]] [[30°|θ = 30°]] ramp, then collides with a spring whose [[spring constant is 190 N/m|k = 190 N/m]]. Part A: maximum compression? Part B: at what compression does the box have its maximum speed?`,
+ fig: figIncline({th:30, blocks:[{d:160, w:36, h:30, l:'26 kg'}]}),
+ steps:[
+  {type:'clue', ph:'info', prompt:'Collect the clues. Notice that the box keeps going DOWN the slope while it compresses the spring.'},
+  pr('law','Total distance the box moves down the slope until it stops:',[o('4.0 m + x (x is the compression)',1),o('4.0 m only')],[o('it keeps sliding down (and losing height) while squeezing the spring',1),o('the spring stops it instantly')]),
+  {type:'mcq', ph:'law', prompt:'Energy equation (start at rest, end at rest):', opts:[o('m g (4.0 + x) sin 30° = ½ k x²',1,'Height lost → spring energy.'),o('m g (4.0) sin 30° = ½ k x²',0,'You forgot the extra drop while compressing.'),o('m g (4.0 + x) = ½ k x²',0,'The height drop is distance × sin θ.')], fm:{f:'m g Δs sin θ = ½ k x²', d:'Gravitational energy lost along a slope (Δs sin θ is the height drop) is stored in the spring at maximum compression.'}},
+  bl('solve','Plug in: m g sin 30° = 26 × 9.8 × 0.5 = 127.4 N.',['127.4 (4.0 + x) = 95 x²','95x² − 127.4x − {} = 0'],[nb(509.6)]),
+  {type:'num', ph:'solve', prompt:'Part A: positive root x =', sym:'Δs_max', unit:'m', ans:(127.4+Math.sqrt(127.4*127.4+4*95*509.6))/190, slips:[{v:Math.sqrt(2*509.6/190),msg:'Include the extra drop x: solve the full quadratic.'}]},
+  pr('law','Part B: when is the box fastest?',[o('When the net force along the slope is zero: k x = m g sin θ',1),o('Just as it touches the spring')],[o('before that point it still speeds up (gravity wins); after, it slows down (the spring wins)',1),o('it is fastest when the spring is fully compressed')]),
+  {type:'num', ph:'solve', prompt:'Part B: x = 127.4 / 190 =', sym:'Δs', unit:'m', ans:127.4/190, slips:[{v:254.8/190,msg:'Use mg sin θ (127.4 N), not mg.'}]}
+ ]})},
+{id:'32e', lv:32, title:'Block on a Table Pulled by a Falling Block', make:()=>({
+ pre:[['Treat both blocks as one system','They move together with the same speed v (connected by a string).'],['Energy with friction','Gravity\'s work on m (mgh) = kinetic energy of BOTH blocks + thermal energy from friction on M.'],['Friction on the table','f_k = μ_k M g, acting over the same distance h.']],
+ text:`Use work and energy to find the speed of the block [[just before it hits the floor|hanging block m falls height h]]. Block [[M slides on the table|friction μ_k on M]], connected over a pulley to [[hanging block m|falls h]]. Part A: table with [[coefficient μ_k|friction]]. Part B: [[frictionless table|μ_k = 0]].`,
+ fig: svg(260,200, `<rect x="10" y="60" width="160" height="10" fill="#b9c4c9"/><rect x="160" y="60" width="10" height="130" fill="#b9c4c9"/><line x1="10" y1="190" x2="250" y2="190" stroke="#555"/><rect x="50" y="36" width="40" height="24" fill="#f4dcd2" stroke="#555"/>` + tx(62,52,'M','font-size="13" font-style="italic"') + `<circle cx="180" cy="56" r="10" fill="none" stroke="#555"/><line x1="90" y1="46" x2="180" y2="46" stroke="#333"/><line x1="190" y1="56" x2="190" y2="110" stroke="#333"/><rect x="176" y="110" width="28" height="28" fill="#f4dcd2" stroke="#555"/>` + tx(184,128,'m','font-size="13" font-style="italic"') + `<line x1="220" y1="138" x2="220" y2="190" stroke="#333" marker-end="url(#arK)" marker-start="url(#arK)"/>` + tx(226,168,'h','font-size="13" font-style="italic"') + tx(40,84,'μ_k','font-size="12"')),
+ steps:[
+  {type:'clue', ph:'info', prompt:'Collect the clues.'},
+  pr('system','Choose the system:',[o('Both blocks + string together',1),o('Only the hanging block')],[o('then the string tension is internal and cancels',1),o('the table block has no energy')]),
+  bl('link','Distance M slides while m falls h:',['d = {}'],[sl('h',['2h','h/2'])]),
+  {type:'mcq', ph:'law', prompt:'Energy equation (Part A):', opts:[o('m g h = ½ (M + m) v² + μ_k M g h',1,'Gravity\'s work → KE of both + friction heat.'),o('m g h = ½ m v²',0,'M moves too, and friction acts.'),o('(M + m) g h = ½ (M + m) v²',0,'Only m drops; M stays at the same height.')], fm:{f:'ΔK + ΔU + ΔE_th = 0', d:'Energy conservation with friction for a system: the potential energy lost turns into kinetic energy plus thermal energy.'}},
+  {type:'mcq', ph:'solve', prompt:'Part A: solve for v.', opts:[o('v = √( 2gh (m − μ_k M) / (M + m) )',1,'Friction subtracts μ_k M from m in the numerator.'),o('v = √( 2gh (m − μ_k M) / m )',0,'Both blocks share the kinetic energy: divide by M + m.'),o('v = √( 2gh (m + μ_k M) / (M + m) )',0,'Friction REMOVES energy: minus sign.')]},
+  {type:'mcq', ph:'solve', prompt:'Part B (μ_k = 0):', opts:[o('v = √( 2 m g h / (M + m) )',1,'Set μ_k = 0 in Part A.'),o('v = √(2gh)',0,'That would be m falling alone, ignoring M.')]},
+  pr('check','Check: if M = 0 (no table block) in Part B, v = √(2gh). Sensible?',[o('Yes, free fall',1),o('No')],[o('with nothing holding it back, m just falls freely',1),o('the pulley slows it down')])
+ ]})},
+{id:'32f', lv:32, title:'Bungee Jump: Find the Spring Constant', make:()=>({
+ pre:[['The cord only stretches after it goes taut','For the first 18 m it is free fall; only the distance BEYOND 18 m stretches the cord.'],['Lowest point','Momentarily at rest, so K = 0. All gravitational energy lost is stored in the cord.']],
+ text:`A [[75 kg|m = 75 kg]] student dives off a [[30 m-high bridge|bridge 30 m above the water]] with an [[18 m-long bungee cord|stretch begins after 18 m]] tied to his feet and the bridge. The cord acts like a spring. What spring constant must the cord have for the student's [[lowest point to be 2.0 m above the water|total drop = 28 m]]?`,
+ fig: svg(220,240, `<rect x="20" y="10" width="180" height="10" fill="#b9c4c9"/><line x1="10" y1="230" x2="210" y2="230" stroke="#7fb2d8" stroke-width="4"/>` + `<line x1="110" y1="20" x2="110" y2="150" stroke="#555" stroke-dasharray="3 3"/>` + tx(116,90,'18 m slack','font-size="11"') + vspr(110,150,200,4) + tx(124,180,'stretch','font-size="11"') + `<circle cx="110" cy="206" r="6" fill="#f3e36a" stroke="#555"/>` + `<line x1="40" y1="20" x2="40" y2="230" stroke="#333" marker-end="url(#arK)" marker-start="url(#arK)"/>` + tx(10,126,'30 m','font-size="11"') + tx(130,222,'2.0 m above water','font-size="10"')),
+ steps:[
+  {type:'clue', ph:'info', prompt:'Collect the clues.'},
+  bl('solve','Distances.',['Total drop = 30 − 2.0 = {} m','Cord stretch x = 28 − 18 = {} m'],[nb(28),nb(10)]),
+  {type:'mcq', ph:'law', prompt:'Energy from the bridge (at rest) to the lowest point (at rest):', opts:[o('m g (28) = ½ k (10)²',1,'Gravity energy lost → elastic energy.'),o('m g (28) = ½ k (28)²',0,'The cord only stretches 10 m.'),o('m g (10) = ½ k (10)²',0,'He falls 28 m in total.')], fm:{f:'m g Δy = ½ k x²', d:'From rest to rest: all gravitational energy lost over the whole drop ends up as elastic energy in the stretched cord.'}},
+  bl('solve','Left side.',['m g Δy = 75 × 9.8 × 28 = {} J'],[nb(20580)]),
+  {type:'num', ph:'solve', prompt:'k = 2 × 20580 / 10² =', sym:'k', unit:'N/m', ans:2*75*9.8*28/100, slips:[{v:2*75*9.8*28/784,msg:'Only the STRETCH (10 m) goes in ½kx².'},{v:2*75*9.8*10/100,msg:'He loses height over the whole 28 m.'}]},
+  pr('check','At the lowest point the cord pulls up with kx ≈ 4100 N, about 5.6 × his weight. What does that mean?',[o('He is accelerating UPWARD strongly at the bottom',1),o('He is in equilibrium there')],[o('the net force points up, which is why he bounces back',1),o('the lowest point is where forces balance')])
  ]})},
 {id:'23a', lv:23, title:'How to Read the Velocity Graphs', make:()=>({
  text:`In the lab, motion detectors record each cart's velocity. The <b>red</b> curve is cart 1 (Velocity 1) and the <b>blue</b> curve is cart 2 (Velocity 2). [[Positive velocity|moving AWAY from the detector side you defined as +|hidden]] and [[negative velocity|moving the other way|hidden]] tell you the direction. You select a short, flat stretch with the bracket tool and read the [[mean|average of the selected samples|hidden]] in the statistics box.`,
